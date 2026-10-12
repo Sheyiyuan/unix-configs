@@ -25,7 +25,7 @@ if [ -r "$HOME/.local/bin/env" ]; then
 fi
 
 # ===== 常用别名 =====
-alias nano='nvim'
+alias nano='vim'
 alias ll='ls -lh'
 alias la='ls -A'
 alias l='ls -CF'
@@ -33,4 +33,14 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias npm='pnpm'
 alias npx='pnpm exec'
+alias hanpai='hermes'
 alias vim='nvim'
+alias code='cursor --classic'
+alias vscode='command code'
+alias f='fastfetch'
+
+# c —— 终端颜色色卡（pastel color 的薄包装）
+# 用法: c ff8800 0088ff "#00aa44"，也支持颜色名（c lightblue），多色逐个输出
+c() {
+    pastel color "$@"
+}
