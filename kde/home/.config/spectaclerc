@@ -1,4 +1,11 @@
+[General]
+ocrLanguages=afr
+
 [ImageSave]
-imageSaveLocation[$e]=file://@HOME@/Pictures/Screenshots/
 imageFilenameTemplate=Screenshot_<yyyy><MM><dd>_<HH><mm><ss>
+imageSaveLocation[$e]=file://@HOME@/Pictures/Screenshots/
 preferredImageFormat=PNG
+translatedScreenshotsFolder=屏幕截图
+
+[VideoSave]
+translatedScreencastsFolder=屏幕录像
