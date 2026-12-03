@@ -62,7 +62,7 @@ def select_region() -> tuple[int, int, int, int] | None:
     return x, y, w, h
 
 
-def capture_area(x: int, y: int, w: int, h: int) -> tuple[bytes, int, int, int] | None:
+def capture_area(x: int, y: int, w: int, h: int) -> tuple[bytes, int, int, int, int] | None:
     rfd, wfd = os.pipe()
     bus = dbus.SessionBus()
     obj = bus.get_object("org.kde.KWin", "/org/kde/KWin/ScreenShot2")
@@ -98,7 +98,7 @@ def capture_area(x: int, y: int, w: int, h: int) -> tuple[bytes, int, int, int] 
     stride = int(meta["stride"])
     if len(data) < stride * height:
         return None
-    return bytes(data), width, height, stride
+    return bytes(data), width, height, stride, int(meta["format"])
 
 
 def main() -> int:
@@ -116,7 +116,7 @@ def main() -> int:
     shot = capture_area(*region)
     if shot is None:
         return 1
-    raw, width, height, stride = shot
+    raw, width, height, stride, fmt = shot
 
     wl_copy = find_binary("wl-copy")
     if not wl_copy:
@@ -132,12 +132,15 @@ def main() -> int:
     png_path = tmpdir / "shot.png"
     try:
         raw_path.write_bytes(raw)
+        # KWin returns QImage::Format_RGBX8888 (16) for SDR screenshots:
+        # byte order is R,G,B,X.  Using bgra: here swaps red/blue.
+        pixel_format = "rgba" if fmt in (16, 17, 18) else "bgra"
         subprocess.run(
             [
                 magick,
                 "-size", f"{stride // 4}x{height}",
                 "-depth", "8",
-                f"bgra:{raw_path}",
+                f"{pixel_format}:{raw_path}",
                 "-crop", f"{width}x{height}+0+0",
                 "+repage",
                 str(png_path),
