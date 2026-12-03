@@ -10,4 +10,4 @@ fi
 
 # -r region, -b background mode (exit after capture), -c copy image,
 # -n suppress Spectacle's own notification. No GUI editor is opened.
-"$SPECTACLE" -r -b -c -n -i 2>/dev/null || true
+"$SPECTACLE" -r -b -c -n 2>/dev/null || true

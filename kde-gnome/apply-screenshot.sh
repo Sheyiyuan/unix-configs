@@ -24,5 +24,19 @@ preferredImageFormat=PNG
 EOF
 
 echo "[screenshot] Spectacle installed: $HOME/.local/bin/spectacle"
+mkdir -p "$HOME/.config/autostart"
+cat > "$HOME/.config/autostart/spectacle-daemon.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Spectacle Daemon
+Exec=$HOME/.local/bin/spectacle -s
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+EOF
+
+if ! pgrep -f "$HOME/.local/opt/spectacle/usr/bin/spectacle -s" >/dev/null 2>&1; then
+    nohup "$HOME/.local/bin/spectacle" -s >/dev/null 2>&1 &
+fi
+
 echo "[screenshot] Ctrl+Alt+A: region -> clipboard (no editor)"
 echo "[screenshot] Ctrl+Shift+A: region -> Spectacle editor / annotation"

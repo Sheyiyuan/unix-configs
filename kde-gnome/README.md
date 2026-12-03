@@ -85,6 +85,9 @@ bash ~/unix-configs/kde-gnome/install.sh
 | `Alt + Tab` / `Alt + Shift + Tab` | 切换窗口 |
 
 > **快速截图**：`Ctrl+Alt+A` 用 Spectacle 选区后直接复制到剪贴板，不打开编辑器。
+> 为减少启动延迟，`apply-screenshot.sh` 会启动一个 `spectacle -s` 常驻实例，
+> 并写入 `~/.config/autostart/spectacle-daemon.desktop`；常驻实例约占用 120 MB 内存。
+> 不需要常驻可删除该 autostart 文件并结束对应进程，代价是首次截图约 0.8 秒冷启动。
 >
 > **截图 + 标注**：`Ctrl+Shift+A` 打开 Spectacle 编辑器，提供画笔、矩形、椭圆、
 > 箭头、文字、模糊等工具；保存后会通过 `wl-copy` 自动放入剪贴板，保存路径为
