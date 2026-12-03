@@ -84,9 +84,8 @@ bash ~/unix-configs/kde-gnome/install.sh
 | `Super + Shift + 1..4` | 把当前窗口移到工作区 1..4 |
 | `Alt + Tab` / `Alt + Shift + Tab` | 切换窗口 |
 
-> **快速截图**：`Ctrl+Alt+A` 用 slurp 选区，KWin 截图后直接复制到剪贴板，不打开编辑器。
-> 快速路径使用 `slurp` 选区 + KWin `ScreenShot2` + ImageMagick + `wl-copy`，
-> 不再启动 Spectacle 进程；实测固定区域复制约 0.06 秒，无需常驻内存。
+> **快速截图**：`Ctrl+Alt+A` 启动 Spectacle 区域选择，截图后通过后台模式直接复制到
+> 剪贴板，不打开编辑器窗口。首次冷启动约 0.8 秒。
 >
 > **截图 + 标注**：`Ctrl+Shift+A` 打开 Spectacle 编辑器，提供画笔、矩形、椭圆、
 > 箭头、文字、模糊等工具；保存后会通过 `wl-copy` 自动放入剪贴板，保存路径为
@@ -121,9 +120,7 @@ kde-gnome/
 ├── apply-caps-remap.sh     # Caps -> Ctrl+Shift+Alt（需重新登录）
 ├── apply-screenshot.sh     # 安装 Spectacle + 剪贴板工具
 ├── install-spectacle.sh    # 用户级安装 KDE Spectacle
-├── fast-screenshot.py      # slurp + KWin + wl-copy 快速截图
-├── install-slurp.sh        # SHA-256 校验安装 slurp
-├── spectacle-screenshot.sh # Ctrl+Alt+A 快速截图复制入口
+├── spectacle-screenshot.sh # Ctrl+Alt+A 快速截图复制
 ├── spectacle-screenshot-edit.sh # Ctrl+Shift+A 标注编辑器
 ├── install-wl-clipboard.sh  # 校验 SHA-256 后安装 wl-copy/wl-paste
 ├── gnome_shortcuts.py      # KGlobalAccel 快捷键
