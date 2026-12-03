@@ -10,7 +10,8 @@ bash "$SCRIPT_DIR/install-spectacle.sh"
 bash "$SCRIPT_DIR/install-wl-clipboard.sh"
 
 cp -f "$SCRIPT_DIR/spectacle-screenshot.sh" "$HOME/.local/bin/spectacle-screenshot"
-chmod +x "$HOME/.local/bin/spectacle-screenshot"
+cp -f "$SCRIPT_DIR/spectacle-screenshot-edit.sh" "$HOME/.local/bin/spectacle-screenshot-edit"
+chmod +x "$HOME/.local/bin/spectacle-screenshot" "$HOME/.local/bin/spectacle-screenshot-edit"
 
 [ -f "$HOME/.config/spectaclerc" ] \
     && cp -f "$HOME/.config/spectaclerc" "$BACKUP_DIR/spectaclerc"
@@ -23,4 +24,5 @@ preferredImageFormat=PNG
 EOF
 
 echo "[screenshot] Spectacle installed: $HOME/.local/bin/spectacle"
-echo "[screenshot] shortcut: Ctrl+Alt+A (region / annotation / text, auto clipboard)"
+echo "[screenshot] Ctrl+Alt+A: region -> clipboard (no editor)"
+echo "[screenshot] Ctrl+Shift+A: region -> Spectacle editor / annotation"

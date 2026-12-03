@@ -315,6 +315,9 @@ _launch=Meta+Z
 [services][org.kde.krunner.desktop]
 _launch=Search\tAlt+F2\tMeta+R
 
+[services][spectacle-screenshot-edit.desktop]
+_launch=Ctrl+Shift+A
+
 [services][spectacle-screenshot.desktop]
 _launch=Ctrl+Alt+A
 

@@ -226,6 +226,10 @@ def main() -> int:
     if spectacle.exists():
         applier.register_command("spectacle-screenshot.desktop", "Screenshot (Spectacle)",
                                  str(spectacle), "camera-photo", "Ctrl+Alt+A")
+    spectacle_edit = Path.home() / ".local/bin/spectacle-screenshot-edit"
+    if spectacle_edit.exists():
+        applier.register_command("spectacle-screenshot-edit.desktop", "Screenshot + Edit (Spectacle)",
+                                 str(spectacle_edit), "camera-photo", "Ctrl+Shift+A")
 
     # Remove previous screenshot implementations.
     for old_id in ("gnome-screenshot.desktop", "gnome-screenshot-annotate.desktop",

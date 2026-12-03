@@ -5,7 +5,7 @@
 
 - 终端：Kitty + 用户级静态 zsh + Starship + 语法高亮/自动建议 + Fastfetch
 - 主题：Adwaita Dark 配色、Adwaita 图标/光标/字体、GNOME 壁纸
-- 行为：GNOME 风格顶栏、Super 单击 / 左上角热区打开 Overview、Caps 映射为 Ctrl+Shift+Alt、Ctrl+Alt+A Spectacle 截图 + 标注 + 自动复制到剪贴板
+- 行为：GNOME 风格顶栏、Super 单击 / 左上角热区打开 Overview、Caps 映射为 Ctrl+Shift+Alt、Ctrl+Alt+A 快速截图复制（无编辑器）；Ctrl+Shift+A 截图 + 标注
 - 全程不需要 root：zsh / starship 安装在 `~/.local`，配置写入用户目录
 
 ## 一键应用
@@ -69,7 +69,8 @@ bash ~/unix-configs/kde-gnome/install.sh
 | 快捷键 | 功能 |
 | --- | --- |
 | `Super` | Overview（左上角热区同样可用） |
-| `Ctrl + Alt + A` | Spectacle 区域截图 + 标注 / 圈画 / 文字，保存并自动复制到剪贴板 |
+| `Ctrl + Alt + A` | 区域截图，直接复制到剪贴板，**不打开后续编辑器** |
+| `Ctrl + Shift + A` | 区域截图 + Spectacle 编辑器（标注 / 圈画 / 文字） |
 | `Super + T` | Kitty 终端 |
 | `Super + E` | Dolphin 文件管理器 |
 | `Super + B` | Microsoft Edge 浏览器 |
@@ -83,10 +84,11 @@ bash ~/unix-configs/kde-gnome/install.sh
 | `Super + Shift + 1..4` | 把当前窗口移到工作区 1..4 |
 | `Alt + Tab` / `Alt + Shift + Tab` | 切换窗口 |
 
-> **截图 / 标注 / 剪贴板**：`Ctrl+Alt+A` 启动 KDE 原生 Spectacle。直接拖拽选区，
-> 然后使用 Spectacle 编辑器的画笔、矩形、椭圆、箭头、文字、模糊等工具标注。
-> 保存路径为 `~/Pictures/Screenshots/`；保存后会通过 `wl-copy` 自动把 PNG
-> 放入 Wayland 剪贴板。Spectacle 是本地安装的用户级版本，不影响系统。
+> **快速截图**：`Ctrl+Alt+A` 用 Spectacle 选区后直接复制到剪贴板，不打开编辑器。
+>
+> **截图 + 标注**：`Ctrl+Shift+A` 打开 Spectacle 编辑器，提供画笔、矩形、椭圆、
+> 箭头、文字、模糊等工具；保存后会通过 `wl-copy` 自动放入剪贴板，保存路径为
+> `~/Pictures/Screenshots/`。Spectacle 是本地安装的用户级版本，不影响系统。
 
 > **Caps / Hyper 说明**：Caps Lock 已通过 XKB 自定义映射改为单独的
 > `Ctrl+Shift+Alt` 组合（不包含 Super），因此它不会再误触发 Overview，可以安全地
@@ -117,7 +119,8 @@ kde-gnome/
 ├── apply-caps-remap.sh     # Caps -> Ctrl+Shift+Alt（需重新登录）
 ├── apply-screenshot.sh     # 安装 Spectacle + 剪贴板工具
 ├── install-spectacle.sh    # 用户级安装 KDE Spectacle
-├── spectacle-screenshot.sh # Ctrl+Alt+A 截图包装脚本
+├── spectacle-screenshot.sh # Ctrl+Alt+A 快速截图复制
+├── spectacle-screenshot-edit.sh # Ctrl+Shift+A 标注编辑器
 ├── install-wl-clipboard.sh  # 校验 SHA-256 后安装 wl-copy/wl-paste
 ├── gnome_shortcuts.py      # KGlobalAccel 快捷键
 ├── AdwaitaGnomish.colors   # Plasma 配色

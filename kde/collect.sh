@@ -59,6 +59,7 @@ FILES=(
     .local/share/applications/gnome-terminal-shortcut.desktop
     .local/share/applications/gnome-browser-shortcut.desktop
     .local/share/applications/spectacle-screenshot.desktop
+    .local/share/applications/spectacle-screenshot-edit.desktop
     .local/share/applications/net.local.kitty.desktop
     .local/share/color-schemes/AdwaitaGnomish.colors
     .local/share/icons/Adwaita-Breeze/index.theme

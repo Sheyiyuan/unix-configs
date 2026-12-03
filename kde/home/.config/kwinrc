@@ -12,9 +12,6 @@ Meta=false
 [ElectricBorders]
 TopLeft=Overview
 
-[Plugins]
-trackmouseEnabled=true
-
 [Tiling][10242fef-6561-4cdb-b23d-ac1bad1fc3cd][eaa5b658-faf1-4144-9da1-45f5b0be23f4]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
