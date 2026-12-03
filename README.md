@@ -7,6 +7,9 @@
 - `fastfetch/`：Fastfetch 系统信息工具配置
 - `git/`：Git 全局配置
 - `gnome-shortcuts-backup/`：GNOME 快捷键配置备份
+- `kde-gnome/`：在 KDE Plasma 上模拟 GNOME 行为（终端、顶栏、Adwaita 主题、快捷键）
+- `kde/`：当前 KDE Plasma 配置快照，便于迁移/重装恢复
+- `packages/`：当前主要软件包清单（官方仓库 + AUR/yay）
 - `kitty/`：Kitty 终端配置与主题
 - `matugen/`：Matugen 主题生成工具配置
 - `niri/`：Niri 窗口管理器配置
@@ -29,6 +32,7 @@ cp -f ~/unix-configs/git/.gitconfig ~/.gitconfig
 ### Zsh 配置
 
 ```sh
+cp -f ~/unix-configs/zsh/.zshenv ~/.zshenv
 cp -f ~/unix-configs/zsh/.zshrc ~/.zshrc
 ```
 
@@ -105,6 +109,31 @@ cd ~/unix-configs/gnome-shortcuts-backup
 dconf load /org/gnome/settings-daemon/plugins/media-keys/ < media-keys.ini
 dconf load /org/gnome/desktop/wm/keybindings/ < wm-keybindings.ini
 ```
+
+## KDE 上模拟 GNOME（当前环境）
+
+```bash
+bash ~/unix-configs/kde-gnome/install.sh
+```
+
+详见 [`kde-gnome/README.md`](kde-gnome/README.md)。
+
+### KDE 配置快照
+
+```bash
+bash ~/unix-configs/kde/install.sh
+```
+
+包含 Plasma、KWin、快捷键、面板、输入、主题资源与 XKB 键盘映射。
+详见 [`kde/README.md`](kde/README.md)。
+
+### 软件包清单
+
+```bash
+cat ~/unix-configs/packages/yay-explicit.txt
+```
+
+详见 [`packages/README.md`](packages/README.md)。
 
 ## 自定义路径
 

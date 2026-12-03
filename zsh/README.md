@@ -1,6 +1,13 @@
-# Zsh 配置说明（macOS）
+# Zsh 配置说明
 
-本目录包含个人 `zsh` 配置文件：`.zshrc`。
+本目录包含个人 `zsh` 配置文件：`.zshrc` 和 `.zshenv`。
+
+> **Linux / KDE / Kitty 说明**
+> - `.zshenv` 会提前把用户级静态 zsh 的 `functions` 目录加入 `fpath`。
+>   这一步必须在 `.zshenv` 完成，否则 Kitty 的 shell integration 会因找不到
+>   `is-at-least` 而误判 zsh 版本过旧。
+> - `.zshrc` 中还会显式加载 Kitty shell integration，覆盖 `exec zsh`、tmux 等场景。
+> - 当前 Linux 配置见 `../kde-gnome/`。
 
 ## 依赖与可选插件
 

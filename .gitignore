@@ -3,8 +3,8 @@ __pycache__/
 *.py[cod]
 *$py.class
 venv/
-env/
-ENV/
+/env/
+/ENV/
 
 # Backup files
 *.bak
@@ -34,3 +34,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+# Local backups and Python cache
+kde-gnome/backups/
+__pycache__/
+*.pyc

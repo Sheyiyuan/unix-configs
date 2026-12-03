@@ -1,0 +1,8 @@
+[Desktop Entry]
+Exec=@HOME@/.local/bin/spectacle-screenshot
+Name=Screenshot (Spectacle)
+Icon=camera-photo
+NoDisplay=true
+StartupNotify=false
+Type=Application
+X-KDE-GlobalAccel-CommandShortcut=true

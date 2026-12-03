@@ -1,0 +1,7 @@
+[Desktop Entry]
+Exec=kitty -- zero
+Name=zero
+NoDisplay=true
+StartupNotify=false
+Type=Application
+X-KDE-GlobalAccel-CommandShortcut=true

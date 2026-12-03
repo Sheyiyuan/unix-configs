@@ -1,0 +1,7 @@
+
+[Default Applications]
+x-scheme-handler/codex=chatgpt.desktop
+x-scheme-handler/easyclaw=easyclaw-dev.desktop
+x-scheme-handler/http=microsoft-edge.desktop
+x-scheme-handler/https=microsoft-edge.desktop
+text/html=microsoft-edge.desktop

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Exec=/usr/bin/microsoft-edge-stable --start-maximized
+Name=Web Browser
+Icon=web-browser
+NoDisplay=true
+StartupNotify=false
+Type=Application
+X-KDE-GlobalAccel-CommandShortcut=true
