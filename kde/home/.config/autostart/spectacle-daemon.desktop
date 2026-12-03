@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Spectacle Daemon
-Exec=@HOME@/.local/bin/spectacle -s
-NoDisplay=true
-X-GNOME-Autostart-enabled=true

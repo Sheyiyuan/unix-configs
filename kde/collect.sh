@@ -32,7 +32,6 @@ FILES=(
     .config/user-dirs.dirs
     .config/user-dirs.locale
     .config/spectaclerc
-    .config/autostart/spectacle-daemon.desktop
 
     # GTK / theme integration
     .config/gtk-3.0/settings.ini

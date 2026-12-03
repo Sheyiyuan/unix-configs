@@ -72,8 +72,11 @@ Fcitx5 本体和中文输入法插件由软件包清单恢复（`fcitx5`、`fcit
 
 ## 截图快捷键
 
-快照中的 `Ctrl+Alt+A` 指向 Spectacle。Spectacle 是用户级安装的，不包含在配置快照里；
-迁移后如需要自动安装：
+快照中的 `Ctrl+Alt+A` 是快速区域截图：slurp 选区 + KWin 截图 + 剪贴板，
+不打开编辑器；`Ctrl+Shift+A` 才打开 Spectacle 标注编辑器。
+
+Spectacle、slurp 和 wl-copy 都是用户级安装的，不包含在配置快照里；
+迁移后安装：
 
 ```bash
 bash ~/unix-configs/kde-gnome/apply-screenshot.sh

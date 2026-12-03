@@ -8,10 +8,13 @@ mkdir -p "$HOME/.local/bin" "$HOME/Pictures/Screenshots" "$HOME/.config" "$BACKU
 
 bash "$SCRIPT_DIR/install-spectacle.sh"
 bash "$SCRIPT_DIR/install-wl-clipboard.sh"
+bash "$SCRIPT_DIR/install-slurp.sh"
 
+cp -f "$SCRIPT_DIR/fast-screenshot.py" "$HOME/.local/bin/fast-screenshot"
 cp -f "$SCRIPT_DIR/spectacle-screenshot.sh" "$HOME/.local/bin/spectacle-screenshot"
 cp -f "$SCRIPT_DIR/spectacle-screenshot-edit.sh" "$HOME/.local/bin/spectacle-screenshot-edit"
-chmod +x "$HOME/.local/bin/spectacle-screenshot" "$HOME/.local/bin/spectacle-screenshot-edit"
+chmod +x "$HOME/.local/bin/fast-screenshot" "$HOME/.local/bin/spectacle-screenshot" \
+         "$HOME/.local/bin/spectacle-screenshot-edit"
 
 [ -f "$HOME/.config/spectaclerc" ] \
     && cp -f "$HOME/.config/spectaclerc" "$BACKUP_DIR/spectaclerc"
@@ -24,19 +27,8 @@ preferredImageFormat=PNG
 EOF
 
 echo "[screenshot] Spectacle installed: $HOME/.local/bin/spectacle"
-mkdir -p "$HOME/.config/autostart"
-cat > "$HOME/.config/autostart/spectacle-daemon.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=Spectacle Daemon
-Exec=$HOME/.local/bin/spectacle -s
-NoDisplay=true
-X-GNOME-Autostart-enabled=true
-EOF
-
-if ! pgrep -f "$HOME/.local/opt/spectacle/usr/bin/spectacle -s" >/dev/null 2>&1; then
-    nohup "$HOME/.local/bin/spectacle" -s >/dev/null 2>&1 &
-fi
+rm -f "$HOME/.config/autostart/spectacle-daemon.desktop"
+pkill -f "^$HOME/.local/opt/spectacle/usr/bin/spectacle -s$" 2>/dev/null || true
 
 echo "[screenshot] Ctrl+Alt+A: region -> clipboard (no editor)"
 echo "[screenshot] Ctrl+Shift+A: region -> Spectacle editor / annotation"
