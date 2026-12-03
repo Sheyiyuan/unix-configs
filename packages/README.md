@@ -4,7 +4,7 @@
 
 | 文件 | 内容 | 数量 |
 | --- | --- | ---: |
-| `pacman-explicit.txt` | 官方仓库中显式安装的包（`pacman -Qen`） | 86 |
+| `pacman-explicit.txt` | 官方仓库中显式安装的包（`pacman -Qen`，另补 fcitx5-qt） | 87 |
 | `yay-explicit.txt` | AUR / 外来源中显式安装的主要包（`yay -Qme`） | 11 |
 | `yay-all.txt` | 所有外来源包，包括依赖与 debug 包（`yay -Qm`） | 15 |
 
@@ -57,6 +57,8 @@ awk '{print $1}' yay-all.txt | xargs yay -S --needed
 ```bash
 cd ~/unix-configs/packages
 pacman -Qen | sort > pacman-explicit.txt
+pacman -Q fcitx5-qt >> pacman-explicit.txt 2>/dev/null || true
+sort -u -o pacman-explicit.txt pacman-explicit.txt
 yay -Qme | sort > yay-explicit.txt
 yay -Qm | sort > yay-all.txt
 ```

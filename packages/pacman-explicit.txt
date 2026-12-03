@@ -23,6 +23,7 @@ fcitx5-chinese-addons 5.1.16-1
 fcitx5-configtool 5.1.18-1
 fcitx5-gtk 5.1.8-1
 fcitx5-pinyin-moegirl 20261024-1
+fcitx5-qt 5.1.17-1
 ghostscript 10.08.0-1
 github-cli 2.106.0-1
 go 2:1.27.4-1

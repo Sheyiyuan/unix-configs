@@ -28,6 +28,8 @@ kde/
 - KWin：`kwinrc`（窗口行为、装饰、热区、虚拟桌面）
 - 快捷键：`kglobalshortcutsrc`
 - 输入：`kcminputrc`、`kxkbrc`
+- 输入法：`~/.config/fcitx5/`（当前双拼配置与快捷键，不含用户词库/输入历史）
+- 输入法环境：`GTK_IM_MODULE`、`QT_IM_MODULE`、`XMODIFIERS`、`SDL_IM_MODULE`
 - 主题资源：`AdwaitaGnomish.colors`、`Adwaita-Breeze` 图标主题、
   `Adwaita-Cursors` 光标主题
 - GTK：`gtk-3.0/settings.ini`、`gtk-4.0/settings.ini`
@@ -46,6 +48,7 @@ kde/
 - KDE 缓存、Balo 索引、最近文件、活动统计
 - 截图历史、Trash、剪贴板历史
 - 壁纸图片（配置中的壁纸引用会在采集时移除，恢复后使用系统默认壁纸）
+- Fcitx5 用户词库与输入历史（`~/.local/share/fcitx5/pinyin/user.*`）
 
 ## 恢复
 
@@ -62,7 +65,10 @@ bash ~/unix-configs/kde/install.sh
 4. 重新生成 KDE 服务缓存并重载 KWin
 5. 重启 `plasmashell` 以应用面板/主题
 
-**KWin 快捷键、键盘 XKB 映射需要注销并重新登录后完全生效。**
+**KWin 快捷键、键盘 XKB 映射、Fcitx5 输入法环境需要注销并重新登录后完全生效。**
+
+Fcitx5 本体和中文输入法插件由软件包清单恢复（`fcitx5`、`fcitx5-chinese-addons`、
+`fcitx5-qt`、`fcitx5-gtk` 等）。
 
 ## 截图快捷键
 

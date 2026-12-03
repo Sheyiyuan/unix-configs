@@ -37,9 +37,19 @@ FILES=(
     .config/gtk-3.0/settings.ini
     .config/gtk-4.0/settings.ini
 
+    # Fcitx5 input method (config only; learned user dict/history excluded)
+    .config/fcitx5/config
+    .config/fcitx5/profile
+    .config/fcitx5/conf/chttrans.conf
+    .config/fcitx5/conf/pinyin.conf
+    .config/fcitx5/conf/punctuation.conf
+    .config/fcitx5/conf/notifications.conf
+
     # Keyboard / XKB user overrides
     .config/environment.d/10-xkb-user.conf
+    .config/environment.d/10-fcitx.conf
     .config/plasma-workspace/env/xkb-user.sh
+    .config/plasma-workspace/env/fcitx5.sh
     .config/systemd/user/plasma-kwin_wayland.service.d/xkb-user.conf
     .config/xkb/rules/evdev
     .config/xkb/rules/evdev.lst
@@ -84,6 +94,13 @@ done
              -e '/^PreviewImage=file:\/\/@HOME@\/Pictures\//d' "$DEST/.config/kscreenlockerrc"
 [ -f "$DEST/.config/spectaclerc" ] \
     && sed -i -e '/^lastImageSaveLocation=/d' -e '/^lastImageSaveAsLocation=/d' "$DEST/.config/spectaclerc"
+
+# Normalize text files: strip trailing whitespace and extra blank lines at EOF.
+while IFS= read -r -d '' f; do
+    if grep -Iq . "$f" 2>/dev/null; then
+        perl -0pi -e 's/[ \t]+(?=\n)/\n/g; s/\n+\z/\n/' "$f"
+    fi
+done < <(find "$DEST" -type f -print0)
 
 # Keep the cursor symlink reproducible instead of storing an absolute symlink.
 rm -f "$DEST/.icons/Adwaita-Cursors/cursors"
