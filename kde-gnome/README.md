@@ -63,6 +63,8 @@ bash ~/unix-configs/kde-gnome/install.sh
 - `Super` 单击：打开 / 关闭 Overview
 - 左上角热区：打开 Overview
 - 4 个虚拟桌面，支持 GNOME 常见的工作区切换快捷键
+- 焦点策略为 `ClickToFocus`（与 GNOME 一致），浏览器认证等被其他程序调用/激活的
+  已有窗口会正常获得键盘焦点；焦点窃取防护保持 `Low`
 
 ### 快捷键
 
