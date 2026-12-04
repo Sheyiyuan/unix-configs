@@ -29,8 +29,10 @@ if (!p) {
     var leftSpacer = p.addWidget("org.kde.plasma.panelspacer");
     leftSpacer.writeConfig("expanding", true);
 
-    // 中间：时钟
+    // 中间：时钟（精确到秒）
     var clock = p.addWidget("org.kde.plasma.digitalclock");
+    clock.currentConfigGroup = ["Appearance"];
+    clock.writeConfig("showSeconds", 2);
 
     // 弹性空白
     var rightSpacer = p.addWidget("org.kde.plasma.panelspacer");

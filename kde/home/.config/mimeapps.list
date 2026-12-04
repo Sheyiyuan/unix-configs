@@ -1,7 +1,14 @@
-
 [Default Applications]
 x-scheme-handler/codex=chatgpt.desktop
 x-scheme-handler/easyclaw=easyclaw-dev.desktop
 x-scheme-handler/http=microsoft-edge.desktop
 x-scheme-handler/https=microsoft-edge.desktop
 text/html=microsoft-edge.desktop
+x-scheme-handler/grokbot=grok-bot.desktop
+x-scheme-handler/sand=grok-bot.desktop
+x-scheme-handler/antigravity=antigravity.desktop
+
+[Added Associations]
+x-scheme-handler/grokbot=grok-bot.desktop;
+x-scheme-handler/sand=grok-bot.desktop;
+x-scheme-handler/antigravity=antigravity.desktop;
