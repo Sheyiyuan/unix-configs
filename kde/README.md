@@ -25,7 +25,8 @@ kde/
 
 - Plasma：`kdeglobals`、`plasmarc`、`plasmashellrc`、面板布局
   `plasma-org.kde.plasma.desktop-appletsrc`
-- KWin：`kwinrc`（窗口行为、装饰、热区、虚拟桌面）
+- KWin：`kwinrc`（窗口行为、装饰、热区、虚拟桌面）、`kwinrulesrc`
+  （普通窗口默认 1600×900，即 16:9 初始尺寸）
 - 快捷键：`kglobalshortcutsrc`
 - 输入：`kcminputrc`、`kxkbrc`
 - 输入法：`~/.config/fcitx5/`（当前双拼配置与快捷键，不含用户词库/输入历史）

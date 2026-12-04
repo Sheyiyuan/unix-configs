@@ -10,6 +10,7 @@ FILES=(
     # Core KDE / Plasma
     .config/kdeglobals
     .config/kwinrc
+    .config/kwinrulesrc
     .config/kglobalshortcutsrc
     .config/kcminputrc
     .config/kxkbrc

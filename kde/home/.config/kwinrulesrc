@@ -1,0 +1,12 @@
+[$Version]
+update_info=kwinrules.upd:1
+
+[1]
+Description=Default 16:9 window size (1600x900)
+enabled=true
+size=1600,900
+sizerule=3
+types=1
+
+[General]
+Order=1
