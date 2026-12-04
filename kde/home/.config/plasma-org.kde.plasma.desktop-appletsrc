@@ -41,6 +41,9 @@ popupHeight=451
 popupWidth=560
 
 [Containments][3][Applets][59][Configuration][Appearance]
+customDateFormat=yyyy/M/d ddd
+dateFormat=custom
+showDate=true
 showSeconds=2
 
 [Containments][3][Applets][60]
