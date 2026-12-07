@@ -28,6 +28,9 @@ bash "$SCRIPT_DIR/install-terminal.sh"
 log "theme (Adwaita colors / icons / fonts / decorations / wallpaper)"
 bash "$SCRIPT_DIR/apply-theme.sh"
 
+log "system resource preview (CPU / memory / disk IO)"
+bash "$SCRIPT_DIR/apply-sysmonitor-preview.sh"
+
 log "panel (GNOME-style top bar)"
 python3 "$SCRIPT_DIR/apply-panel.py"
 

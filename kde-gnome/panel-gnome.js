@@ -41,6 +41,12 @@ if (!p) {
     var rightSpacer = p.addWidget("org.kde.plasma.panelspacer");
     rightSpacer.writeConfig("expanding", true);
 
+    // 右侧：系统资源预览（CPU / 内存 / 磁盘 IO）
+    var preview = p.addWidget("org.cf.sysmonitorpreview");
+    if (!preview) {
+        print("system resource preview applet not installed");
+    }
+
     // 右侧：系统状态区
     p.addWidget("org.kde.plasma.systemtray");
 

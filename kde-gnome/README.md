@@ -65,6 +65,8 @@ bash ~/unix-configs/kde-gnome/install.sh
 - 4 个虚拟桌面，支持 GNOME 常见的工作区切换快捷键
 - 焦点策略为 `ClickToFocus`（与 GNOME 一致），浏览器认证等被其他程序调用/激活的
   已有窗口会正常获得键盘焦点；焦点窃取防护保持 `Low`
+- 顶栏右侧显示 CPU / 内存 / 磁盘 IO 实时预览，数据来自 KSystemStats，每秒刷新；
+  悬停查看已用内存和读写明细，点击展开完整数据
 
 ### 快捷键
 
@@ -118,6 +120,8 @@ kde-gnome/
 ├── apply-theme.sh          # Adwaita 主题
 ├── apply-panel.py          # GNOME 风格顶栏
 ├── panel-gnome.js          # Plasma 面板脚本
+├── apply-sysmonitor-preview.sh  # 安装顶栏 CPU / 内存 / IO 预览
+├── systemmonitor-preview/  # 本地 Plasma applet（系统资源预览）
 ├── ensure-desktops.py      # 4 个虚拟桌面
 ├── apply-caps-remap.sh     # Caps -> Ctrl+Shift+Alt（需重新登录）
 ├── apply-screenshot.sh     # 安装 Spectacle + 剪贴板工具

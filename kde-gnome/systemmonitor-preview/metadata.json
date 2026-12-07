@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "cf"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Compact CPU, memory and disk I/O preview for the panel",
+        "Description[zh_CN]": "在顶栏实时预览 CPU、内存和磁盘 IO",
+        "EnabledByDefault": true,
+        "Icon": "utilities-system-monitor",
+        "Id": "org.cf.sysmonitorpreview",
+        "License": "MIT",
+        "Name": "System Resource Preview",
+        "Name[zh_CN]": "系统资源预览",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

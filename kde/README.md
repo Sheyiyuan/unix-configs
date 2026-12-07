@@ -25,6 +25,8 @@ kde/
 
 - Plasma：`kdeglobals`、`plasmarc`、`plasmashellrc`、面板布局
   `plasma-org.kde.plasma.desktop-appletsrc`
+- 顶栏系统资源预览 applet（CPU / 内存 / 磁盘 IO）：源码在
+  `../kde-gnome/systemmonitor-preview/`，`install.sh` 会自动安装并注册
 - KWin：`kwinrc`（窗口行为、装饰、热区、虚拟桌面）、`kwinrulesrc`
   （普通窗口默认 1600×900，即 16:9 初始尺寸）
 - 快捷键：`kglobalshortcutsrc`

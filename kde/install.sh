@@ -48,6 +48,15 @@ if [ -d "$HOME/.config/xkb" ]; then
     systemctl --user set-environment XKB_CONFIG_EXTRA_PATH="$HOME/.config/xkb" 2>/dev/null || true
 fi
 
+# Install the local panel applet used by the saved panel layout.
+PREVIEW_SRC="$SCRIPT_DIR/../kde-gnome/systemmonitor-preview"
+if [ -d "$PREVIEW_SRC" ]; then
+    PREVIEW_DST="$HOME/.local/share/plasma/plasmoids/org.cf.sysmonitorpreview"
+    mkdir -p "$(dirname "$PREVIEW_DST")"
+    rm -rf "$PREVIEW_DST"
+    cp -a "$PREVIEW_SRC" "$PREVIEW_DST"
+fi
+
 log "backup: $BACKUP"
 kbuildsycoca6 >/dev/null 2>&1 || true
 systemctl --user daemon-reload 2>/dev/null || true
