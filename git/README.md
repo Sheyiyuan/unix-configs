@@ -85,6 +85,18 @@ email = your@email.com
 | `git stna` | 按 pathspec 过滤 | 过滤掉资源文件 |
 | `git stnc` | 按 pathspec 过滤 | 过滤掉配置文件 |
 | `git stclean` | 按 pathspec 过滤 | 同时过滤 test、文档、资源、配置（只留核心改动） |
+| `git df` | `git diff` | 差异对比 |
+| `git dfs` | `git diff HEAD --stat` | 查看所有已跟踪改动的 diff 行数统计 |
+| `git dfc` | 按 pathspec 过滤 | 只看业务代码 diff 行数（排除测试与配置） |
+| `git dft` | 按 pathspec 过滤 | 只看测试文件/目录 diff 行数 |
+| `git dfd` | 按 pathspec 过滤 | 只看文本/文档 diff 行数 |
+| `git dfa` | 按 pathspec 过滤 | 只看资源文件 diff 行数 |
+| `git dfcfg` | 按 pathspec 过滤 | 只看配置文件 diff 行数 |
+| `git dfnt` | 按 pathspec 过滤 | 过滤掉测试文件的 diff 行数 |
+| `git dfnd` | 按 pathspec 过滤 | 过滤掉文本/文档的 diff 行数 |
+| `git dfna` | 按 pathspec 过滤 | 过滤掉资源文件的 diff 行数 |
+| `git dfnc` | 按 pathspec 过滤 | 过滤掉配置文件的 diff 行数 |
+| `git dfclean` | 按 pathspec 过滤 | 同时过滤 test、文档、资源、配置的 diff 行数 |
 | `git co` | `git checkout` | 切换分支/检出 |
 | `git new` | `git switch -c` | 新建并切换分支 |
 | `git br` | `git branch` | 分支管理 |
