@@ -72,9 +72,19 @@ email = your@email.com
 
 ## 常用别名
 
-| 别名 | 命令 | 说明 |
-|-----|------|------|
+| 别名 | 命令 / 作用 | 说明 |
+|-----|------------|------|
 | `git st` | `git status -sb` | 简洁状态 |
+| `git stc` | 按 pathspec 过滤 | 只看业务代码（排除测试与 `*.config.*`） |
+| `git stt` | 按 pathspec 过滤 | 只看测试文件/目录 |
+| `git std` | 按 pathspec 过滤 | 只看文本/文档 |
+| `git sta` | 按 pathspec 过滤 | 只看资源文件（图片/字体/音视频等） |
+| `git stcfg` | 按 pathspec 过滤 | 只看配置文件 |
+| `git stnt` | 按 pathspec 过滤 | 过滤掉测试文件 |
+| `git stnd` | 按 pathspec 过滤 | 过滤掉文本/文档 |
+| `git stna` | 按 pathspec 过滤 | 过滤掉资源文件 |
+| `git stnc` | 按 pathspec 过滤 | 过滤掉配置文件 |
+| `git stclean` | 按 pathspec 过滤 | 同时过滤 test、文档、资源、配置（只留核心改动） |
 | `git co` | `git checkout` | 切换分支/检出 |
 | `git new` | `git switch -c` | 新建并切换分支 |
 | `git br` | `git branch` | 分支管理 |
