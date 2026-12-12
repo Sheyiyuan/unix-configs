@@ -31,21 +31,24 @@ $time\
 palette = "default"
 
 [palettes.default]
-# Adwaita / GNOME Dark
-primary = "#3584e4"
-secondary = "#9a9996"
-bg_os = "#9a9996"
-bg_dir = "#3584e4"
-bg_git = "#303030"
-bg_lang = "#262626"
-bg_time = "#1e1e1e"
-bg_prompt = "#1e1e1e"
-text_primary = "#ffffff"
-text_secondary = "#c0bfbc"
-success = "#33d17a"
-error = "#ed333b"
-vim_replace = "#33c7de"
-vim_visual = "#e9ad0c"
+# 主色调
+primary = "#769ff0"
+secondary = "#a3aed2"
+# 背景色阶
+bg_os = "#a3aed2"
+bg_dir = "#769ff0"
+bg_git = "#394260"
+bg_lang = "#212736"
+bg_time = "#1d2230"
+bg_prompt = "#090c0c"
+# 文字色
+text_primary = "#e3e5e5"
+text_secondary = "#a0a9cb"
+# 状态色
+success = "#8aac8b"
+error = "#d97365"
+vim_replace = "#8aacab"
+vim_visual = "#aca98a"
 
 [os]
 disabled = false
