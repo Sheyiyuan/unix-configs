@@ -49,6 +49,7 @@ FILES=(
     # Keyboard / XKB user overrides
     .config/environment.d/10-xkb-user.conf
     .config/environment.d/10-fcitx.conf
+    .config/environment.d/10-cargo.conf
     .config/plasma-workspace/env/xkb-user.sh
     .config/plasma-workspace/env/fcitx5.sh
     .config/systemd/user/plasma-kwin_wayland.service.d/xkb-user.conf

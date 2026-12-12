@@ -4,9 +4,9 @@
 
 | 文件 | 内容 | 数量 |
 | --- | --- | ---: |
-| `pacman-explicit.txt` | 官方仓库中显式安装的包（`pacman -Qen`，另补 fcitx5-qt） | 87 |
-| `yay-explicit.txt` | AUR / 外来源中显式安装的主要包（`yay -Qme`） | 11 |
-| `yay-all.txt` | 所有外来源包，包括依赖与 debug 包（`yay -Qm`） | 15 |
+| `pacman-explicit.txt` | 官方仓库中显式安装的包（`pacman -Qen`） | 110 |
+| `yay-explicit.txt` | AUR / 外来源中显式安装的主要包（`yay -Qme`，保留待恢复项） | 12 |
+| `yay-all.txt` | 所有外来源包，包括依赖与 debug 包 | 16 |
 
 格式为：
 
@@ -32,8 +32,7 @@ cd ~/unix-configs/packages
 awk '{print $1}' yay-explicit.txt | xargs yay -S --needed
 ```
 
-`yay-all.txt` 中包含 `dsh-debug`、`libdshconfig` 等依赖/调试包，一般不需要恢复；
-需要完整复刻时可以使用：
+`yay-all.txt` 中包含依赖/调试包，一般不需要恢复；需要完整复刻时可以使用：
 
 ```bash
 awk '{print $1}' yay-all.txt | xargs yay -S --needed
@@ -57,8 +56,6 @@ awk '{print $1}' yay-all.txt | xargs yay -S --needed
 ```bash
 cd ~/unix-configs/packages
 pacman -Qen | sort > pacman-explicit.txt
-pacman -Q fcitx5-qt >> pacman-explicit.txt 2>/dev/null || true
-sort -u -o pacman-explicit.txt pacman-explicit.txt
 yay -Qme | sort > yay-explicit.txt
 yay -Qm | sort > yay-all.txt
 ```

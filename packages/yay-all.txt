@@ -5,11 +5,12 @@ dsh-debug 0.25.10-3
 feishu-bin 7.72.23-1
 libdshconfig 0.20.13-2
 libdshconfig-debug 0.20.13-2
-microsoft-edge-stable-bin 158.0.4370.45-1
+microsoft-edge-stable-bin 159.0.4402.55-1
+misans-fontconfig 4.009-1
 ttf-misans 4.009-1
-visual-studio-code-electron-bin 1.148.0-2
+visual-studio-code-bin 1.150.0-1
 winboat-bin 0.9.2-1
 wps-office-cn 12.1.2.29183-1
 wps-office-cn-debug 12.1.2.29183-1
 wps-office-mui-zh-cn 12.1.2.29183-1
-zero-beat-bin 0.7.0-1
+zero-beat-bin 0.8.0-1
