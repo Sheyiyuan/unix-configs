@@ -10,7 +10,7 @@
 - `kde-gnome/`：在 KDE Plasma 上模拟 GNOME 行为（终端、顶栏、Adwaita 主题、快捷键）
 - `kde/`：当前 KDE Plasma 配置快照，便于迁移/重装恢复
 - `packages/`：当前主要软件包清单（官方仓库 + AUR/yay）
-- `system/`：系统级配置（内存稳定性 / OOM 防护等）
+- `system/`：系统级配置（内存稳定性 / OOM 防护 / Snapper 快照保留）
 - `kitty/`：Kitty 终端配置与主题
 - `matugen/`：Matugen 主题生成工具配置
 - `mirrors/`：Arch / npm / Go / Rust / Java / Dart 等国内镜像配置
@@ -48,6 +48,15 @@ bash ~/unix-configs/system/memory/check.sh
 
 包含 `/tmp` 落盘、两级 Swap、earlyoom、cgroup 内存保护与 sysctl 调优，
 **`/tmp` 的切换需要重启后生效**。详见 [`system/memory/README.md`](system/memory/README.md)。
+
+### Snapper 快照保留
+
+```bash
+bash ~/unix-configs/system/snapper/apply.sh
+```
+
+默认只保留最近 **4 小时 / 3 天 / 1 周** 的自动快照，避免快照吃满磁盘。
+详见 [`system/snapper/README.md`](system/snapper/README.md)。
 
 ### 国内镜像
 
