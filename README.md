@@ -6,6 +6,7 @@
 
 - `dsh/`：DeepSeek Harness (`@deepseek-ai/dsh`) 插件清单、systemd 服务与桌面快捷方式
 - `fastfetch/`：Fastfetch 系统信息工具配置
+- `fcitx5/`：Fcitx5 ClassicUI 自制皮肤（Adwaita GNOME Dark）与配置
 - `git/`：Git 全局配置
 - `gnome-shortcuts-backup/`：GNOME 快捷键配置备份
 - `kde-gnome/`：在 KDE Plasma 上模拟 GNOME 行为（终端、顶栏、Adwaita 主题、快捷键）
@@ -31,7 +32,7 @@
 | **Base（必选）** | `mirrors/` → `packages/` → `system/{memory,snapper,sddm}` | 国内镜像、软件包清单、内存稳定性 / Snapper / NumLock |
 | **CLI（通用）** | `zsh/`、`git/`、`kitty/`、`starship/`、`nvim/`、`vim/`、`fastfetch/` | Shell、终端、编辑器与 Git 高级别名 |
 | **Desktop（按需多选一）** | `kde/` + `kde-gnome/` **或** `niri/` + `waybar/` + `waypaper/` + `matugen/` **或** `gnome-*` | 不同桌面环境 / 窗口管理器配置相互独立 |
-| **Apps（按需）** | `dsh/` | DeepSeek Harness 插件清单、用户级服务与桌面图标 |
+| **Apps（按需）** | `dsh/`、`fcitx5/` | DeepSeek Harness 插件/桌面集成、Fcitx5 自制皮肤 |
 
 ### Git 配置
 
@@ -98,6 +99,14 @@ bash ~/unix-configs/mirrors/apply.sh
 
 包含 Arch / ArchLinuxCN / npm / Go / Rust / Maven / Gradle / pip / Dart 等镜像。
 详见 [`mirrors/README.md`](mirrors/README.md)。
+
+### Fcitx5 皮肤
+
+```bash
+bash ~/unix-configs/fcitx5/install.sh
+```
+
+安装自制 `adwaita-gnome-dark` ClassicUI 皮肤并热重载生效。详见 [`fcitx5/README.md`](fcitx5/README.md)。
 
 ### Kitty 配置
 
