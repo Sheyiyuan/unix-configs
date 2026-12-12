@@ -1,6 +1,5 @@
 chatgpt-desktop 26.1123.101703-1
 cursor-appimage 3.30.8-1
-dsh 0.25.10-3
 feishu-bin 7.72.23-1
 microsoft-edge-stable-bin 159.0.4402.55-1
 misans-fontconfig 4.009-1

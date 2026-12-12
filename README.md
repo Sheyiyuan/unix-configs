@@ -4,6 +4,7 @@
 
 ## 仓库结构
 
+- `dsh/`：DeepSeek Harness (`@deepseek-ai/dsh`) 插件清单、systemd 服务与桌面快捷方式
 - `fastfetch/`：Fastfetch 系统信息工具配置
 - `git/`：Git 全局配置
 - `gnome-shortcuts-backup/`：GNOME 快捷键配置备份
@@ -23,13 +24,25 @@
 
 ## 快速开始
 
-各子目录内通常会有更详细的 `README.md`，请优先参考。
+各子目录内通常会有更详细的 `README.md`，请优先参考。本仓库按模块化方式组织（“散装 NixOS”），新机按需组合即可：
+
+| 层级 | 模块 | 说明 |
+| --- | --- | --- |
+| **Base（必选）** | `mirrors/` → `packages/` → `system/{memory,snapper,sddm}` | 国内镜像、软件包清单、内存稳定性 / Snapper / NumLock |
+| **CLI（通用）** | `zsh/`、`git/`、`kitty/`、`starship/`、`nvim/`、`vim/`、`fastfetch/` | Shell、终端、编辑器与 Git 高级别名 |
+| **Desktop（按需多选一）** | `kde/` + `kde-gnome/` **或** `niri/` + `waybar/` + `waypaper/` + `matugen/` **或** `gnome-*` | 不同桌面环境 / 窗口管理器配置相互独立 |
+| **Apps（按需）** | `dsh/` | DeepSeek Harness 插件清单、用户级服务与桌面图标 |
 
 ### Git 配置
 
-```sh
-cp -f ~/unix-configs/git/.gitconfig ~/.gitconfig
+推荐在本机 `~/.gitconfig` 顶部通过 `[include]` 引入（公共配置与高级别名随仓库更新，本机私有 `includeIf` / `credential` 留在 `~/.gitconfig` 覆盖生效）：
+
+```ini
+[include]
+    path = ~/unix-configs/git/.gitconfig
 ```
+
+如无需区分私有配置，也可直接复制：`cp -f ~/unix-configs/git/.gitconfig ~/.gitconfig`。
 
 ### Zsh 配置
 
@@ -38,6 +51,15 @@ cp -f ~/unix-configs/zsh/.zshenv ~/.zshenv
 cp -f ~/unix-configs/zsh/.zshrc ~/.zshrc
 sudo chsh -s /usr/bin/zsh "$USER"
 ```
+
+### DeepSeek Harness (`dsh`)
+
+```bash
+npm install -g @deepseek-ai/dsh
+bash ~/unix-configs/dsh/install.sh --with-plugins
+```
+
+包含 Web Profile 插件清单、用户级 `dsh.service`、`dsh-url`/`dsh-open` 与桌面图标。详见 [`dsh/README.md`](dsh/README.md)。
 
 ### 内存稳定性（/tmp、Swap、OOM）
 
@@ -101,11 +123,10 @@ cp -f ~/unix-configs/vim/vimrc ~/.vimrc
 # root 用户
 sudo cp -f ~/unix-configs/vim/vimrc /root/.vimrc
 
-# 设置默认编辑器
-sudo update-alternatives --set editor /usr/bin/vim.basic
+# Debian/Ubuntu 可选设置系统默认编辑器：
+# sudo update-alternatives --set editor /usr/bin/vim.basic
+# Arch Linux 通过 ~/.zshenv 中的 EDITOR=nvim/vim 设置
 ```
-
-**说明**：脚本会自动复制 vimrc 到当前用户和 root 用户，并设置系统默认编辑器。
 
 ### Waybar 配置
 

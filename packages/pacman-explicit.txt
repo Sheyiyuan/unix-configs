@@ -17,6 +17,7 @@ docker 1:29.10.1-1
 docker-compose 5.8.1-1
 dolphin 26.12.0-1
 dosfstools 4.2-5
+earlyoom 1.9.0-1
 edk2-ovmf 202611-1
 efibootmgr 18-4
 fastfetch 2.72.0-1
@@ -24,8 +25,9 @@ fcitx5 5.1.25-1
 fcitx5-chinese-addons 5.1.16-1
 fcitx5-configtool 5.1.18-1
 fcitx5-gtk 5.1.8-1
-fcitx5-pinyin-moegirl 20261024-1
+fcitx5-pinyin-moegirl 20261211-1
 fcitx5-qt 5.1.17-1
+frpc 0.72.1-1
 ghostscript 10.08.1-1
 git 2.56.1-1
 github-cli 2.107.0-1
@@ -46,6 +48,7 @@ kscreen 6.8.4-1
 lib32-mesa 1:26.3.1-3
 lib32-nvidia-utils 620.85.02-1
 lib32-vulkan-intel 1:26.3.1-3
+libadwaita 1:1.10.0-1
 libayatana-indicator 0.9.5-1
 libkeybinder3 0.3.2-5
 libpulse 17.0+r134+g77d25a1e6-2
@@ -83,6 +86,8 @@ plasma-systemmonitor 6.8.4-1
 pnpm 12.28.0-1
 power-profiles-daemon 0.30-1
 qemu-desktop 11.1.4-1
+rsync 3.5.2-3
+rustdesk 1.5.5-2
 rustup 1.29.3-1
 sddm 0.21.0-7
 sddm-kcm 6.8.4-1
@@ -92,6 +97,7 @@ spectacle 1:6.8.4-1
 spice-gtk 0.43-2
 sudo 1.9.17.p2-7
 swtpm 0.10.2-2
+syncthing 2.2.0-1
 system-config-printer 1.5.18-7
 tmux 3.8_a-1
 ttf-0xproto-nerd 3.5.1-2
@@ -100,9 +106,11 @@ unzip 6.0-23
 vim 9.2.1453-1
 virt-viewer 11.0-4
 vulkan-intel 1:26.3.1-3
+wget 1.25.0-6
 wireplumber 0.5.21-1
 wl-clipboard 1:2.3.0-1
 wpa_supplicant 2:2.12-2
+xorg-server-xvfb 21.1.26-1
 yay 13.1.0-1
 zed 1.32.0-1
 zram-generator 1.2.1-1

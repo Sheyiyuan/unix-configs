@@ -1,0 +1,21 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=DeepSeek Harness
+GenericName=AI Coding Agent
+Comment=打开 DeepSeek Harness (dsh) Web UI
+Exec=__HOME__/.local/bin/dsh-open
+Icon=__HOME__/.local/share/icons/hicolor/scalable/apps/dsh.svg
+Terminal=false
+Categories=Development;IDE;
+Keywords=dsh;deepseek;harness;ai;agent;
+StartupNotify=true
+Actions=OpenInTab;RestartService;
+
+[Desktop Action OpenInTab]
+Name=在浏览器标签页打开
+Exec=__HOME__/.local/bin/dsh-open --tab
+
+[Desktop Action RestartService]
+Name=重启 dsh 服务并打开
+Exec=__HOME__/.local/bin/dsh-open --restart

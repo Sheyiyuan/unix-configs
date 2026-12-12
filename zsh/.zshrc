@@ -108,3 +108,6 @@ fi
 setopt AUTO_CD
 setopt INTERACTIVE_COMMENTS
 KEYTIMEOUT=1
+
+# Vite+ bin (https://viteplus.dev)
+[[ -f "$HOME/.config/vite-plus/env" ]] && . "$HOME/.config/vite-plus/env"

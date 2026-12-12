@@ -4,8 +4,8 @@
 
 | 文件 | 内容 | 数量 |
 | --- | --- | ---: |
-| `pacman-explicit.txt` | 官方仓库中显式安装的包（`pacman -Qen`） | 110 |
-| `yay-explicit.txt` | AUR / 外来源中显式安装的主要包（`yay -Qme`，保留待恢复项） | 12 |
+| `pacman-explicit.txt` | 官方仓库中显式安装的包（`pacman -Qen`） | 118 |
+| `yay-explicit.txt` | AUR / 外来源中显式安装的主要包（`yay -Qme`，保留待恢复项） | 11 |
 | `yay-all.txt` | 所有外来源包，包括依赖与 debug 包 | 16 |
 
 格式为：
@@ -42,7 +42,6 @@ awk '{print $1}' yay-all.txt | xargs yay -S --needed
 
 - ChatGPT Desktop
 - Cursor AppImage
-- dsh
 - 飞书
 - Microsoft Edge
 - MiSans 字体
@@ -50,6 +49,8 @@ awk '{print $1}' yay-all.txt | xargs yay -S --needed
 - Winboat
 - WPS Office CN / 中文语言包
 - Zero Beat
+
+> 注：DeepSeek Harness (`@deepseek-ai/dsh`) 通过 npm 安装，见 [`../dsh/`](../dsh/)（AUR 中的 `dsh` 为 Dancer's Shell，不要误装）。
 
 ## 重新生成
 

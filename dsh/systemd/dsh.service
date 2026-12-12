@@ -1,0 +1,23 @@
+[Unit]
+Description=DeepSeek Harness (dsh) Web UI
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=__DSH_BIN__ web --no-open
+WorkingDirectory=%h
+Environment="PATH=%h/.local/share/vite-plus/bin:%h/.vite-plus/bin:%h/.local/bin:%h/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="DSH_HOME=%h/.dsh"
+Environment="HOME=%h"
+Restart=on-failure
+RestartSec=5
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

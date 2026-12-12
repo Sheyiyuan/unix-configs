@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODE="app"
+RESTART=0
+for arg in "$@"; do
+  case "$arg" in
+    --tab) MODE="tab" ;;
+    --restart) RESTART=1 ;;
+  esac
+done
+
+if [[ "$RESTART" == 1 ]]; then
+  systemctl --user restart dsh.service
+elif ! systemctl --user is-active --quiet dsh.service; then
+  systemctl --user start dsh.service
+fi
+
+URL=""
+for _ in $(seq 1 20); do
+  URL="$("$HOME/.local/bin/dsh-url" 2>/dev/null || true)"
+  if [[ -n "$URL" ]]; then
+    break
+  fi
+  sleep 0.5
+done
+
+if [[ -z "$URL" ]]; then
+  notify-send -a "DeepSeek Harness" -i dsh "无法获取 dsh 地址" "请检查 systemctl --user status dsh.service" 2>/dev/null || true
+  exit 1
+fi
+
+if [[ "$MODE" == "app" ]]; then
+  for browser in microsoft-edge-stable google-chrome-stable chromium; do
+    if command -v "$browser" >/dev/null 2>&1; then
+      exec "$browser" --app="$URL"
+    fi
+  done
+fi
+
+exec xdg-open "$URL"

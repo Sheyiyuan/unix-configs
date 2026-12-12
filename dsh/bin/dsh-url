@@ -1,0 +1,4 @@
+#!/bin/sh
+# 打印当前 dsh Web UI 的启动 URL（token 每次启动都会重新生成）
+journalctl --user -u dsh -n 300 --no-pager 2>/dev/null \
+  | grep -o 'http://[^ ]*token=[A-Za-z0-9_-]*' | tail -1
