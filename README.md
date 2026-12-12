@@ -10,7 +10,7 @@
 - `kde-gnome/`：在 KDE Plasma 上模拟 GNOME 行为（终端、顶栏、Adwaita 主题、快捷键）
 - `kde/`：当前 KDE Plasma 配置快照，便于迁移/重装恢复
 - `packages/`：当前主要软件包清单（官方仓库 + AUR/yay）
-- `system/`：系统级配置（内存稳定性 / OOM 防护 / Snapper 快照保留）
+- `system/`：系统级配置（内存稳定性 / OOM 防护 / Snapper 快照保留 / SDDM NumLock）
 - `kitty/`：Kitty 终端配置与主题
 - `matugen/`：Matugen 主题生成工具配置
 - `mirrors/`：Arch / npm / Go / Rust / Java / Dart 等国内镜像配置
@@ -57,6 +57,16 @@ bash ~/unix-configs/system/snapper/apply.sh
 
 默认只保留最近 **4 小时 / 3 天 / 1 周** 的自动快照，避免快照吃满磁盘。
 详见 [`system/snapper/README.md`](system/snapper/README.md)。
+
+### NumLock（SDDM + KDE）
+
+```bash
+sudo mkdir -p /etc/sddm.conf.d
+printf '[General]\nNumlock=on\n' | sudo tee /etc/sddm.conf.d/10-numlock.conf
+kwriteconfig6 --file kcminputrc --group Keyboard --key NumLock 1
+```
+
+让登录界面和桌面默认开启 NumLock。详见 [`system/sddm/README.md`](system/sddm/README.md)。
 
 ### 国内镜像
 
