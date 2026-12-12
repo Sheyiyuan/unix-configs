@@ -22,6 +22,9 @@ for rel in \
     fi
 done
 
+log "locale (系统/root 英文，用户界面中文)"
+bash "$SCRIPT_DIR/apply-locale.sh"
+
 log "terminal (zsh + starship + kitty + fastfetch)"
 bash "$SCRIPT_DIR/install-terminal.sh"
 

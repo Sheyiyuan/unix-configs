@@ -128,6 +128,39 @@ bash ~/unix-configs/kde/install.sh
 包含 Plasma、KWin、快捷键、面板、输入、主题资源与 XKB 键盘映射。
 详见 [`kde/README.md`](kde/README.md)。
 
+### 系统本地化
+
+约定：**系统与 root 保持英文，桌面与用户界面使用中文，家目录保持英文**。
+
+1. 系统级保持英文（root、TTY、服务）：
+
+   ```bash
+   sudo tee /etc/locale.conf >/dev/null <<'EOF'
+   LANG=en_US.UTF-8
+   EOF
+   ```
+
+2. 生成英文与中文 locale：
+
+   ```bash
+   sudo sed -i 's/^#zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen
+   sudo grep -q '^en_US.UTF-8 UTF-8' /etc/locale.gen || \
+     sudo sed -i 's/^#en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+   sudo locale-gen
+   ```
+
+3. 用户级中文由 Plasma 的 `~/.config/plasma-localerc` 提供（见 `kde/home/.config/`），
+   同时 `~/.config/user-dirs.dirs` 显式使用英文目录名（Desktop/Downloads/…）。
+
+4. 终端里想临时切换语言可直接：
+
+   ```bash
+   LANG=zh_CN.UTF-8 LC_ALL=zh_CN.UTF-8 <命令>
+   ```
+
+> 只修改 `plasma-localerc` 而不生成 `zh_CN.UTF-8`，会出现“界面部分中文、命令行仍英文”
+> 的现象。`locale -a` 中必须能看到 `zh_CN.utf8`。
+
 ### 软件包清单
 
 ```bash

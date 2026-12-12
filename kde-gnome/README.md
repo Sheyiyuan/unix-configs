@@ -16,6 +16,7 @@ bash ~/unix-configs/kde-gnome/install.sh
 
 脚本会先备份现有配置到 `kde-gnome/backups/`，然后依次执行：
 
+0. `apply-locale.sh`：生成 `zh_CN.UTF-8`，系统/root 保持 `en_US.UTF-8`
 1. `install-terminal.sh`：配置系统 zsh、starship、zsh 插件并写入终端配置
 2. `apply-theme.sh`：应用 Adwaita 主题、字体、图标、光标、窗口装饰、壁纸
 3. `apply-panel.py`：把底部浮动面板改成 GNOME 风格顶部栏
@@ -24,6 +25,18 @@ bash ~/unix-configs/kde-gnome/install.sh
 
 如果某些快捷键没有立即生效，注销并重新登录一次即可（KGlobalAccel 的持久化配置已写入
 `~/.config/kglobalshortcutsrc`）。
+
+## 本地化
+
+| 范围 | 语言 |
+| --- | --- |
+| 系统 / root / TTY / 服务 | `en_US.UTF-8`（`/etc/locale.conf`） |
+| Plasma 桌面与用户界面 | `zh_CN.UTF-8`（`~/.config/plasma-localerc`） |
+| 家目录名 | 英文（`~/.config/user-dirs.dirs`） |
+
+`apply-locale.sh` 负责启用并生成 `zh_CN.UTF-8`，同时确保系统级仍是英文。
+**必须生成中文 locale**，否则只设置 `plasma-localerc` 会出现界面部分中文、命令行仍英文的情况。
+可用 `locale -a` 检查是否包含 `zh_CN.utf8`。
 
 ## 终端
 
