@@ -606,7 +606,6 @@
   caps:backspace			=	+capslock(backspace)
   caps:capslock				=	+capslock(capslock)
   caps:ctrl_modifier			=	+capslock(ctrl_modifier)
-  caps:ctrl_shift_alt			=	+capsalt(ctrl_shift_alt)
   caps:f13				=	+capsf13(f13)
   caps:ctrl_shifted_capslock		=	+capslock(ctrl_shifted_capslock)
   caps:escape				=	+capslock(escape)

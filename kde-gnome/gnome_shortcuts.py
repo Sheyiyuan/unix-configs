@@ -183,7 +183,7 @@ def main() -> int:
         applier.set("plasmashell", f"activate task manager entry {i}", None)
 
     # Window management (GNOME / reference repo mapping)
-    # Caps Lock 已通过 XKB 映射为 Ctrl+Shift+Alt（见 apply-caps-remap.sh），
+    # Caps Lock 已通过 XKB 映射为 F13（见 apply-caps-remap.sh），
     # 不再包含 Super，因此可以安全地把 Overview 绑定回单独的 Super。
     applier.set("kwin", "Overview", "Meta")
     applier.set("kwin", "Window Maximize", "Meta+F")

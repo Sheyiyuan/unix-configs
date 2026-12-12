@@ -54,7 +54,7 @@ FILES=(
     .config/systemd/user/plasma-kwin_wayland.service.d/xkb-user.conf
     .config/xkb/rules/evdev
     .config/xkb/rules/evdev.lst
-    .config/xkb/symbols/capsalt
+    .config/xkb/symbols/capsf13
 
     # User-local theme / shortcut resources
     .local/share/applications/gnome-terminal-shortcut.desktop

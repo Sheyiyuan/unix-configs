@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install and configure the terminal stack without root:
-#   - static zsh in ~/.local
+# Install and configure the terminal stack:
+#   - system zsh as the default login shell
 #   - starship in ~/.local/bin
 #   - zsh-syntax-highlighting + zsh-autosuggestions
 #   - kitty / zsh / starship / fastfetch configs
@@ -14,22 +14,23 @@ mkdir -p "$BACKUP_DIR" "$HOME/.local/bin" "$HOME/.local/share/zsh/plugins"
 log() { printf '\033[1;34m[terminal]\033[0m %s\n' "$*"; }
 
 # ---------------------------------------------------------------------------
-# Static zsh (no root needed)
+# System zsh (default login shell)
 # ---------------------------------------------------------------------------
-if [ ! -x "$HOME/.local/bin/zsh" ]; then
-    log "installing static zsh 5.8"
-    TMP_DIR="$(mktemp -d)"
-    URL="https://github.com/romkatv/zsh-bin/releases/download/v6.1.1/zsh-5.8-linux-x86_64.tar.gz"
-    ZSH_SHA256="6df668fb6e9a12874e0d80518d582f2e99e512d4a4532fa73d938360aaddc838"
-    curl -fsSL "$URL" -o "$TMP_DIR/zsh.tar.gz"
-    printf '%s  %s\n' "$ZSH_SHA256" "$TMP_DIR/zsh.tar.gz" | sha256sum -c - >/dev/null
-    tar -xzf "$TMP_DIR/zsh.tar.gz" -C "$TMP_DIR"
-    cp -f "$TMP_DIR/bin/zsh" "$HOME/.local/bin/zsh"
-    mkdir -p "$HOME/.local/share/zsh"
-    cp -a "$TMP_DIR/share/zsh/." "$HOME/.local/share/zsh/"
-    rm -rf "$TMP_DIR"
+if ! command -v zsh >/dev/null 2>&1; then
+    echo "zsh is not installed; install it first (e.g. pacman -S zsh)" >&2
+    exit 1
 fi
-"$HOME/.local/bin/zsh" --version
+ZSH_BIN="$(command -v zsh)"
+"$ZSH_BIN" --version
+
+# Remove the old user-local static zsh so we always run the system zsh.
+rm -f "$HOME/.local/bin/zsh"
+rm -rf "$HOME/.local/share/zsh/5.8"
+
+if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$ZSH_BIN" ]; then
+    log "current login shell is not $ZSH_BIN"
+    log "set it once with: sudo chsh -s $ZSH_BIN $USER"
+fi
 
 # ---------------------------------------------------------------------------
 # starship
@@ -76,8 +77,8 @@ cp -f "$REPO_DIR/zsh/.zshrc" "$HOME/.zshrc"
 cp -f "$REPO_DIR/zsh/.zshenv" "$HOME/.zshenv"
 cp -f "$REPO_DIR/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
 cp -f "$REPO_DIR/kitty/current-theme.conf" "$HOME/.config/kitty/current-theme.conf"
-# 让 kitty 使用当前用户目录下的静态 zsh
-sed -i "s|^shell .*|shell $HOME/.local/bin/zsh|" "$HOME/.config/kitty/kitty.conf"
+# kitty 使用系统 zsh（与默认登录 shell 保持一致）
+sed -i "s|^shell .*|shell $ZSH_BIN|" "$HOME/.config/kitty/kitty.conf"
 cp -f "$REPO_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
 cp -f "$REPO_DIR/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
 
@@ -87,18 +88,20 @@ if command -v kitty >/dev/null 2>&1; then
     kwriteconfig6 --file kdeglobals --group General --key TerminalService kitty.desktop
 fi
 
-# Make interactive bash sessions switch to zsh (no chsh / /etc/shells needed).
-if ! grep -q 'unix-configs-zsh-switch' "$HOME/.bashrc" 2>/dev/null; then
+# Remove the old bash -> user-local zsh workaround; zsh is now the login shell.
+if grep -q 'unix-configs-zsh-switch' "$HOME/.bashrc" 2>/dev/null; then
     cp -f "$HOME/.bashrc" "$BACKUP_DIR/bashrc" 2>/dev/null || true
-    cat >> "$HOME/.bashrc" <<'EOF'
-
-# unix-configs-zsh-switch: 交互式 bash 自动切换到用户级 zsh
-export PATH="$HOME/.local/bin:$PATH"
-if [[ $- == *i* ]] && [[ -z "$ZSH_VERSION" ]] && [[ -x "$HOME/.local/bin/zsh" ]]; then
-    exec "$HOME/.local/bin/zsh" -i
-fi
-EOF
+    python3 - "$HOME/.bashrc" <<'PY'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+text = p.read_text()
+marker = '\n# unix-configs-zsh-switch:'
+if marker in text:
+    text = text[:text.index(marker)].rstrip() + '\n'
+    p.write_text(text)
+PY
 fi
 
 log "backup: $BACKUP_DIR"
-log "done. Open a new terminal or run: exec ~/.local/bin/zsh -l"
+log "done. Open a new terminal or log in again to use zsh."

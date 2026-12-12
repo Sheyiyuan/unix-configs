@@ -4,16 +4,8 @@
 # 适配：Arch Linux + KDE Plasma (Wayland) + GNOME/Adwaita 风格
 # =============================================================================
 
-# 用户级二进制目录（静态 zsh、starship 等安装在这里）
+# 用户级二进制目录（starship 等安装在这里）
 export PATH="$HOME/.local/bin:$PATH"
-
-# 静态 zsh 的 fpath 默认指向 /usr/local，需要手动补上用户目录
-# （.zshenv 已做一次，这里再补一次以兼容直接 source .zshrc 的场景）
-typeset -U fpath
-for _zsh_fn_dir in "$HOME"/.local/share/zsh/*/functions; do
-  [[ -d "$_zsh_fn_dir" ]] && fpath=("$_zsh_fn_dir" $fpath)
-done
-unset _zsh_fn_dir
 
 # ===== Kitty shell integration =====
 # 直接从 kitty 启动的 zsh 会通过 ZDOTDIR 自动加载；

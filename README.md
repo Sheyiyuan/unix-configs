@@ -34,6 +34,7 @@ cp -f ~/unix-configs/git/.gitconfig ~/.gitconfig
 ```sh
 cp -f ~/unix-configs/zsh/.zshenv ~/.zshenv
 cp -f ~/unix-configs/zsh/.zshrc ~/.zshrc
+sudo chsh -s /usr/bin/zsh "$USER"
 ```
 
 ### Kitty 配置

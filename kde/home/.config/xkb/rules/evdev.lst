@@ -917,7 +917,6 @@
   caps:ctrl_shifted_capslock Make Caps Lock an additional Ctrl and Shift + Caps Lock the regular Caps Lock
   caps:shift_shifted_capslock Make Caps Lock an additional Shift and Shift + Caps Lock the regular Caps Lock
   caps:ctrl_modifier   Make Caps Lock act as an additional Ctrl modifier, but keep identifying as Caps Lock
-  caps:ctrl_shift_alt  Make Caps Lock act as Ctrl+Shift+Alt
   caps:f13             Make Caps Lock send F13
   caps:digits_row      Caps Lock gives digits on the digits row (Azerty layouts)
   caps:digits_row_independent_lock Shift + Caps locks the digits on the digits row, Caps Lock alone behaves as usual (Azerty layouts)

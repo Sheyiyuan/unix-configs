@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Map Caps Lock to Ctrl+Shift+Alt (a "Hyper-like" modifier without Super),
-# while keeping the normal `us` layout.
+# Map Caps Lock to F13, while keeping the normal `us` layout.
 #
 # Note: KWin reads its XKB keymap when the compositor starts.  The new mapping
 # becomes active after logging out and back in (or restarting KWin).
@@ -16,21 +15,22 @@ log() { printf '\033[1;34m[caps]\033[0m %s\n' "$*"; }
 [ -f "$HOME/.config/kxkbrc" ] && cp -f "$HOME/.config/kxkbrc" "$BACKUP_DIR/kxkbrc"
 
 # ---------------------------------------------------------------------------
-# 1. Custom XKB symbol: Caps -> SetMods(Shift+Control+Alt), no keysym
+# 1. Custom XKB symbol: Caps -> F13
 # ---------------------------------------------------------------------------
-cat > "$XKB_DIR/symbols/capsalt" <<'EOF'
+cat > "$XKB_DIR/symbols/capsf13" <<'EOF'
 default partial modifier_keys
-xkb_symbols "ctrl_shift_alt" {
+xkb_symbols "f13" {
     replace key <CAPS> {
         type[Group1] = "ONE_LEVEL",
-        symbols[Group1] = [ VoidSymbol ],
-        actions[Group1] = [ SetMods(modifiers=Shift+Control+Alt) ]
+        symbols[Group1] = [ F13 ]
     };
 };
 EOF
+# Remove the old Ctrl+Shift+Alt mapping if it is still around.
+rm -f "$XKB_DIR/symbols/capsalt"
 
 # ---------------------------------------------------------------------------
-# 2. User rules: add caps:ctrl_shift_alt and keep system rules as base
+# 2. User rules: add caps:f13 and keep system rules as base
 # ---------------------------------------------------------------------------
 SYSTEM_RULES=""
 for d in /usr/share/xkeyboard-config-2/rules /usr/share/X11/xkb/rules; do
@@ -55,23 +55,34 @@ fi
 python3 - <<'PY'
 from pathlib import Path
 base = Path.home() / '.config/xkb/rules'
+
 p = base / 'evdev'
 s = p.read_text()
-if 'caps:ctrl_shift_alt' not in s:
+# Drop the old Ctrl+Shift+Alt option; Caps now sends F13.
+s = '\n'.join(line for line in s.splitlines()
+              if 'caps:ctrl_shift_alt' not in line) + '\n'
+if 'caps:f13' not in s:
     needle = '  caps:ctrl_modifier\t\t\t=\t+capslock(ctrl_modifier)\n'
     if needle not in s:
         raise SystemExit('cannot find caps:ctrl_modifier in evdev rules')
-    s = s.replace(needle, needle + '  caps:ctrl_shift_alt\t\t\t=\t+capsalt(ctrl_shift_alt)\n')
-    p.write_text(s)
+    s = s.replace(needle, needle + '  caps:f13\t\t\t\t=\t+capsf13(f13)\n')
+p.write_text(s)
 
 p = base / 'evdev.lst'
 if p.exists():
     s = p.read_text()
-    if 'caps:ctrl_shift_alt' not in s:
-        needle = '  caps:ctrl_modifier   Make Caps Lock act as an additional Ctrl modifier, but keep identifying as Caps Lock\n'
+    s = '\n'.join(line for line in s.splitlines()
+                  if 'caps:ctrl_shift_alt' not in line) + '\n'
+    if 'caps:f13' not in s:
+        needle = ('  caps:ctrl_modifier   Make Caps Lock act as an additional '
+                  'Ctrl modifier, but keep identifying as Caps Lock\n')
         if needle in s:
-            s = s.replace(needle, needle + '  caps:ctrl_shift_alt  Make Caps Lock act as Ctrl+Shift+Alt\n')
+            s = s.replace(needle, needle + '  caps:f13             Make Caps Lock send F13\n')
             p.write_text(s)
+        else:
+            raise SystemExit('cannot find caps:ctrl_modifier in evdev.lst')
+    else:
+        p.write_text(s)
 print('xkb rules updated')
 PY
 
@@ -100,16 +111,16 @@ systemctl --user daemon-reload 2>/dev/null || true
 # ---------------------------------------------------------------------------
 kwriteconfig6 --file kxkbrc --group Layout --key LayoutList us
 kwriteconfig6 --file kxkbrc --group Layout --key VariantList ''
-kwriteconfig6 --file kxkbrc --group Layout --key Options caps:ctrl_shift_alt
+kwriteconfig6 --file kxkbrc --group Layout --key Options caps:f13
 
 # ---------------------------------------------------------------------------
 # 5. Verify that the keymap compiles
 # ---------------------------------------------------------------------------
 if command -v xkbcli >/dev/null 2>&1; then
     XKB_CONFIG_EXTRA_PATH="$XKB_DIR" xkbcli compile-keymap --layout us \
-        --options caps:ctrl_shift_alt > "$BACKUP_DIR/keymap.xkb"
-    if grep -q 'SetMods(modifiers=Shift+Control+Alt)' "$BACKUP_DIR/keymap.xkb"; then
-        log "XKB keymap OK: Caps = Shift+Control+Alt"
+        --options caps:f13 > "$BACKUP_DIR/keymap.xkb"
+    if grep -q 'F13' "$BACKUP_DIR/keymap.xkb"; then
+        log "XKB keymap OK: Caps = F13"
     else
         log "warning: custom Caps mapping not found in compiled keymap"
     fi

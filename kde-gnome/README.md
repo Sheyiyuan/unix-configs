@@ -3,10 +3,10 @@
 本目录把 [Sheyiyuan/unix-configs](https://github.com/Sheyiyuan/unix-configs) 的终端/快捷键思路落到当前
 **Arch Linux + KDE Plasma 6 (Wayland)** 环境中：
 
-- 终端：Kitty + 用户级静态 zsh + Starship + 语法高亮/自动建议 + Fastfetch
+- 终端：Kitty + 系统 zsh（默认登录 shell）+ Starship + 语法高亮/自动建议 + Fastfetch
 - 主题：Adwaita Dark 配色、Adwaita 图标/光标/字体、GNOME 壁纸
-- 行为：GNOME 风格顶栏、Super 单击 / 左上角热区打开 Overview、Caps 映射为 Ctrl+Shift+Alt、Ctrl+Alt+A 快速截图复制（无编辑器）；Ctrl+Shift+A 截图 + 标注
-- 全程不需要 root：zsh / starship 安装在 `~/.local`，配置写入用户目录
+- 行为：GNOME 风格顶栏、Super 单击 / 左上角热区打开 Overview、Caps 映射为 F13、Ctrl+Alt+A 快速截图复制（无编辑器）；Ctrl+Shift+A 截图 + 标注
+- Starship / zsh 插件安装在 `~/.local`，其余配置写入用户目录
 
 ## 一键应用
 
@@ -16,7 +16,7 @@ bash ~/unix-configs/kde-gnome/install.sh
 
 脚本会先备份现有配置到 `kde-gnome/backups/`，然后依次执行：
 
-1. `install-terminal.sh`：安装静态 zsh、starship、zsh 插件并写入终端配置
+1. `install-terminal.sh`：配置系统 zsh、starship、zsh 插件并写入终端配置
 2. `apply-theme.sh`：应用 Adwaita 主题、字体、图标、光标、窗口装饰、壁纸
 3. `apply-panel.py`：把底部浮动面板改成 GNOME 风格顶部栏
 4. `ensure-desktops.py`：确保有 4 个虚拟桌面
@@ -31,15 +31,19 @@ bash ~/unix-configs/kde-gnome/install.sh
 | --- | --- |
 | Kitty 主配置 | `~/.config/kitty/kitty.conf` |
 | Kitty 主题 | `~/.config/kitty/current-theme.conf`（Adwaita Dark 调色板） |
-| Zsh | `~/.local/bin/zsh`（静态构建，无需 root） |
-| Zsh 配置 | `~/.zshrc` + `~/.zshenv`（fpath 提前修正，保证 kitty integration 正常加载） |
+| Zsh | `/usr/bin/zsh`（系统包，同时作为默认登录 shell） |
+| Zsh 配置 | `~/.zshrc` + `~/.zshenv` |
 | Starship | `~/.local/bin/starship`，配置 `~/.config/starship.toml` |
-| Kitty 集成 | `.zshenv` 自动加载 + `.zshrc` 显式兜底（exec zsh / tmux 也生效） |
+| Kitty 集成 | `.zshrc` 显式加载（exec zsh / tmux 也生效） |
 | 插件 | `~/.local/share/zsh/plugins/{zsh-syntax-highlighting,zsh-autosuggestions}` |
 | Fastfetch | `~/.config/fastfetch/config.jsonc` |
 
-默认 shell 没有修改 `/etc/shells`，而是在 `~/.bashrc` 末尾让交互式 bash 自动
-`exec ~/.local/bin/zsh`。Kitty 本身也在 `kitty.conf` 中显式使用该 zsh。
+默认登录 shell 通过 `chsh` 设为 `/usr/bin/zsh`，Kitty 也在 `kitty.conf` 中显式使用该
+zsh。首次迁移后如果还没有切换，可执行：
+
+```bash
+sudo chsh -s /usr/bin/zsh "$USER"
+```
 
 ## 主题
 
@@ -95,10 +99,9 @@ bash ~/unix-configs/kde-gnome/install.sh
 > 箭头、文字、模糊等工具；保存后会通过 `wl-copy` 自动放入剪贴板，保存路径为
 > `~/Pictures/Screenshots/`。Spectacle 是本地安装的用户级版本，不影响系统。
 
-> **Caps / Hyper 说明**：Caps Lock 已通过 XKB 自定义映射改为单独的
-> `Ctrl+Shift+Alt` 组合（不包含 Super），因此它不会再误触发 Overview，可以安全地
-> 保留“单击 Super 打开 Overview”。该 XKB 映射需要注销并重新登录后才会在当前
-> Wayland 会话生效。应用命令：
+> **Caps 说明**：Caps Lock 已通过 XKB 自定义映射改为发送 `F13`，不再触发大小写锁定，
+> 也不会误触发 Overview，可以安全地保留“单击 Super 打开 Overview”。该 XKB 映射需要
+> 注销并重新登录后才会在当前 Wayland 会话生效。应用命令：
 >
 > ```bash
 > bash ~/unix-configs/kde-gnome/apply-caps-remap.sh
@@ -123,7 +126,7 @@ kde-gnome/
 ├── apply-sysmonitor-preview.sh  # 安装顶栏 CPU / 内存 / IO 预览
 ├── systemmonitor-preview/  # 本地 Plasma applet（系统资源预览）
 ├── ensure-desktops.py      # 4 个虚拟桌面
-├── apply-caps-remap.sh     # Caps -> Ctrl+Shift+Alt（需重新登录）
+├── apply-caps-remap.sh     # Caps -> F13（需重新登录）
 ├── apply-screenshot.sh     # 安装 Spectacle + 剪贴板工具
 ├── install-spectacle.sh    # 用户级安装 KDE Spectacle
 ├── spectacle-screenshot.sh # Ctrl+Alt+A 快速截图复制
