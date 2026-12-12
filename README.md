@@ -12,6 +12,7 @@
 - `packages/`：当前主要软件包清单（官方仓库 + AUR/yay）
 - `kitty/`：Kitty 终端配置与主题
 - `matugen/`：Matugen 主题生成工具配置
+- `mirrors/`：Arch / npm / Go / Rust / Java / Dart 等国内镜像配置
 - `niri/`：Niri 窗口管理器配置
 - `nvim/`：Neovim 配置
 - `vim/`：Vim 配置
@@ -36,6 +37,15 @@ cp -f ~/unix-configs/zsh/.zshenv ~/.zshenv
 cp -f ~/unix-configs/zsh/.zshrc ~/.zshrc
 sudo chsh -s /usr/bin/zsh "$USER"
 ```
+
+### 国内镜像
+
+```bash
+bash ~/unix-configs/mirrors/apply.sh
+```
+
+包含 Arch / ArchLinuxCN / npm / Go / Rust / Maven / Gradle / pip / Dart 等镜像。
+详见 [`mirrors/README.md`](mirrors/README.md)。
 
 ### Kitty 配置
 

@@ -1,0 +1,38 @@
+// 国内 Maven 仓库镜像（Gradle init script）
+def ALIYUN = [
+    public       : 'https://maven.aliyun.com/repository/public',
+    google       : 'https://maven.aliyun.com/repository/google',
+    gradlePlugin : 'https://maven.aliyun.com/repository/gradle-plugin',
+]
+
+allprojects {
+    buildscript {
+        repositories {
+            maven { url ALIYUN.gradlePlugin }
+            maven { url ALIYUN.public }
+            maven { url ALIYUN.google }
+            gradlePluginPortal()
+            mavenCentral()
+            google()
+        }
+    }
+    repositories {
+        maven { url ALIYUN.public }
+        maven { url ALIYUN.google }
+        gradlePluginPortal()
+        mavenCentral()
+        google()
+    }
+}
+
+settingsEvaluated { settings ->
+    settings.pluginManagement {
+        repositories {
+            maven { url ALIYUN.gradlePlugin }
+            maven { url ALIYUN.public }
+            gradlePluginPortal()
+            mavenCentral()
+            google()
+        }
+    }
+}
