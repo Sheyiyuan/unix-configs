@@ -110,6 +110,9 @@ sudo chsh -s /usr/bin/zsh "$USER"
 > `Super + B` 原本被 PowerDevil 的电池模式切换占用，脚本已解除该占用；如果需要恢复，
 > 在系统设置 → 快捷键里重新绑定“切换电源管理方案”即可。
 
+> `Super + Q` 原本也会被 Plasma 的“显示活动切换器”抢占（默认同为 `Meta+Q`），导致
+> 关闭窗口失败；脚本已解除该绑定，`Super+Q` 现在只触发 KWin 的“关闭窗口”。
+
 > 自定义命令快捷键（Kitty / Edge）通过 `.desktop` + KGlobalAccel 实现。设置时使用了
 > `SetPresent` 标志；如果只用 `setForeignShortcut`，键位虽然能在设置里看到，但不会被
 > 真正抓取，按 `Super+T` / `Super+B` 不会有反应。

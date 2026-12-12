@@ -181,6 +181,9 @@ def main() -> int:
     applier.set("plasmashell", "activate application launcher", "Alt+F1")
     for i in range(1, 10):
         applier.set("plasmashell", f"activate task manager entry {i}", None)
+    # Plasma binds Meta+Q to the Activity Switcher by default, which steals
+    # Super+Q from KWin's "Window Close"; free it for close-window.
+    applier.set("plasmashell", "manage activities", None)
 
     # Window management (GNOME / reference repo mapping)
     # Caps Lock 已通过 XKB 映射为 F13（见 apply-caps-remap.sh），
