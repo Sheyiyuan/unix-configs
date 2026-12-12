@@ -8,5 +8,25 @@ size=1600,900
 sizerule=3
 types=1
 
+[2]
+Description=DSH Web App Icon (bind to dsh.desktop)
+desktopfile=dsh
+desktopfilerule=2
+enabled=true
+types=1
+wmclass=^(dsh|msedge-127\.0\.0\.1__-Default|chrome-127\.0\.0\.1__-Default|msedge-.*127\.0\.0\.1.*|chrome-.*127\.0\.0\.1.*)$
+wmclasscomplete=false
+wmclassmatch=3
+
+[3]
+Description=ChatGPT Window Icon (bind to chatgpt.desktop)
+desktopfile=chatgpt
+desktopfilerule=2
+enabled=true
+types=1
+wmclass=^(chatgpt|ChatGPT)$
+wmclasscomplete=false
+wmclassmatch=3
+
 [General]
-Order=1
+Order=1,2,3

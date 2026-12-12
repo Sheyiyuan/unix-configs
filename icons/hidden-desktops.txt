@@ -1,0 +1,21 @@
+# 需要从应用启动器与 KRunner 中隐藏的系统 .desktop 入口
+# 通过写入 ~/.local/share/applications/<name> (复制原文件并设 NoDisplay=true) 生效，
+# 不修改 /usr/share/applications/，pacman 升级后依然保持隐藏。
+
+# CMake / Qt 开发工具与测试组件
+cmake-gui.desktop
+assistant.desktop
+designer.desktop
+linguist.desktop
+qdbusviewer.desktop
+qv4l2.desktop
+qvidcap.desktop
+
+# 底层硬件/迁移杂项
+lstopo.desktop
+org.fcitx.fcitx5-migrator.desktop
+
+# 纯命令行工具（终端里直接运行即可）
+btop.desktop
+vim.desktop
+org.neovim.nvim.desktop

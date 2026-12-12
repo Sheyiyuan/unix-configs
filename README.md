@@ -5,6 +5,7 @@
 ## 仓库结构
 
 - `dsh/`：DeepSeek Harness (`@deepseek-ai/dsh`) 插件清单、systemd 服务与桌面快捷方式
+- `icons/`：自定义 AI 娘仿 GrokBot 风格应用图标（dsh / chatgpt / cursor / antigravity / claude-code）、桌面入口与杂项图标隐藏清单
 - `fastfetch/`：Fastfetch 系统信息工具配置
 - `fcitx5/`：Fcitx5 ClassicUI 自制皮肤（Adwaita GNOME Dark）与配置
 - `git/`：Git 全局配置
@@ -32,7 +33,7 @@
 | **Base（必选）** | `mirrors/` → `packages/` → `system/{memory,snapper,sddm}` | 国内镜像、软件包清单、内存稳定性 / Snapper / NumLock |
 | **CLI（通用）** | `zsh/`、`git/`、`kitty/`、`starship/`、`nvim/`、`vim/`、`fastfetch/` | Shell、终端、编辑器与 Git 高级别名 |
 | **Desktop（按需多选一）** | `kde/` + `kde-gnome/` **或** `niri/` + `waybar/` + `waypaper/` + `matugen/` **或** `gnome-*` | 不同桌面环境 / 窗口管理器配置相互独立 |
-| **Apps（按需）** | `dsh/`、`fcitx5/` | DeepSeek Harness 插件/桌面集成、Fcitx5 自制皮肤 |
+| **Apps（按需）** | `dsh/`、`icons/`、`fcitx5/` | DeepSeek Harness 插件/桌面集成、AI 娘自定义应用图标、Fcitx5 自制皮肤 |
 
 ### Git 配置
 
@@ -61,6 +62,14 @@ bash ~/unix-configs/dsh/install.sh --with-plugins
 ```
 
 包含 Web Profile 插件清单、用户级 `dsh.service`、`dsh-url`/`dsh-open` 与桌面图标。详见 [`dsh/README.md`](dsh/README.md)。
+
+### 自定义 AI 娘应用图标（`icons`）
+
+```bash
+bash ~/unix-configs/icons/install.sh
+```
+
+安装仿 GrokBot 风格多尺寸圆角图标（`dsh` / `chatgpt` / `cursor` / `antigravity` / `claude-code`）、同步 `.desktop` 快捷方式，并隐藏 CMake/Qt/CLI 等杂项菜单入口。详见 [`icons/README.md`](icons/README.md)。
 
 ### 内存稳定性（/tmp、Swap、OOM）
 

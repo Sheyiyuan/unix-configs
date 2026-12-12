@@ -5,10 +5,11 @@ Name=DeepSeek Harness
 GenericName=AI Coding Agent
 Comment=打开 DeepSeek Harness (dsh) Web UI
 Exec=__HOME__/.local/bin/dsh-open
-Icon=__HOME__/.local/share/icons/hicolor/scalable/apps/dsh.svg
+Icon=dsh
 Terminal=false
 Categories=Development;IDE;
 Keywords=dsh;deepseek;harness;ai;agent;
+StartupWMClass=dsh
 StartupNotify=true
 Actions=OpenInTab;RestartService;
 

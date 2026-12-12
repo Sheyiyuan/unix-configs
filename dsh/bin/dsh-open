@@ -33,7 +33,7 @@ fi
 if [[ "$MODE" == "app" ]]; then
   for browser in microsoft-edge-stable google-chrome-stable chromium; do
     if command -v "$browser" >/dev/null 2>&1; then
-      exec "$browser" --app="$URL"
+      exec "$browser" --class=dsh --ozone-platform-hint=auto --enable-wayland-ime --wayland-text-input-version=3 --app="$URL"
     fi
   done
 fi

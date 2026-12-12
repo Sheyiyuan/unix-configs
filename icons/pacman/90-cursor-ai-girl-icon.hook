@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = cursor-appimage
+
+[Action]
+Description = Re-applying custom AI-girl icons to Cursor...
+When = PostTransaction
+Exec = /usr/bin/python3 /home/syy/unix-configs/icons/patch-app-icons.py --cursor-only

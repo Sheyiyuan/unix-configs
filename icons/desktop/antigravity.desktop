@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Antigravity
+GenericName=AI Code Editor
+Comment=Antigravity AI-powered code editor
+Exec=__HOME__/.local/share/antigravity/antigravity --ozone-platform-hint=auto --enable-wayland-ime --wayland-text-input-version=3 %F
+TryExec=__HOME__/.local/share/antigravity/antigravity
+Icon=antigravity
+Terminal=false
+Categories=Development;IDE;TextEditor;
+Keywords=antigravity;editor;ide;code;
+MimeType=text/plain;inode/directory;
+StartupWMClass=Antigravity
+StartupNotify=true

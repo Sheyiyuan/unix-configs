@@ -39,7 +39,12 @@ install -m 755 "$DIR/bin/dsh-open" "$HOME/.local/bin/dsh-open"
 
 # 2. Desktop entry & icon
 mkdir -p "$HOME/.local/share/icons/hicolor/scalable/apps" "$HOME/.local/share/applications"
-install -m 644 "$DIR/desktop/dsh.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/dsh.svg"
+if [[ -f "$DIR/../icons/src/dsh.png" && -x "$DIR/../icons/render_icons.py" ]]; then
+  python3 "$DIR/../icons/render_icons.py" "$DIR/../icons/src" "$HOME/.local/share/icons/hicolor" dsh
+  rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/dsh.svg"
+else
+  install -m 644 "$DIR/desktop/dsh.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/dsh.svg"
+fi
 sed "s|__HOME__|$HOME|g" "$DIR/desktop/dsh.desktop" > "$HOME/.local/share/applications/dsh.desktop"
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 kbuildsycoca6 --noincremental 2>/dev/null || true
