@@ -1,0 +1,5 @@
+# 可用 RAM <= 5% 且可用 Swap <= 10% 时发 SIGTERM
+# 可用 RAM <= 2% 且可用 Swap <= 5% 时发 SIGKILL
+# 保护桌面、终端、输入法、音频；优先清理编译器 / 测试 / Node / 模拟器
+# 注意：正则不要套单引号，systemd 不会剥掉它们。
+EARLYOOM_ARGS="-r 300 -m 5,2 -s 10,5 --avoid (^|/)(systemd|init|kwin_wayland|plasmashell|Xwayland|dbus-daemon|dbus-broker|sshd|sddm|kitty|fcitx5|pipewire|wireplumber)$ --prefer (^|/)(tsgo|tsc|flutter_tester|dart:.*|node-MainThread|MainThread|node|java|qemu-system-x86.*|cc1plus|ld|rustc|compile)$"
