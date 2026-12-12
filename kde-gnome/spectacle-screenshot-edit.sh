@@ -5,6 +5,13 @@ set -euo pipefail
 SAVE_DIR="$HOME/Pictures/Screenshots"
 SPECTACLE="$HOME/.local/bin/spectacle"
 WL_COPY="$HOME/.local/bin/wl-copy"
+# 优先使用系统包提供的 spectacle / wl-copy
+if [ ! -x "$SPECTACLE" ] && command -v spectacle >/dev/null 2>&1; then
+    SPECTACLE="$(command -v spectacle)"
+fi
+if [ ! -x "$WL_COPY" ] && command -v wl-copy >/dev/null 2>&1; then
+    WL_COPY="$(command -v wl-copy)"
+fi
 mkdir -p "$SAVE_DIR"
 
 if [ ! -x "$SPECTACLE" ]; then

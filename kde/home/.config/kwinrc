@@ -49,7 +49,7 @@ InputMethod[$e]=/usr/share/applications/fcitx5-wayland-launcher.desktop
 
 [Windows]
 FocusPolicy=ClickToFocus
-FocusStealingPreventionLevel=1
+FocusStealingPreventionLevel=0
 TitlebarDoubleClickCommand=Maximize
 
 [Xwayland]

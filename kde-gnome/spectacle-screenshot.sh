@@ -4,6 +4,10 @@
 set -euo pipefail
 
 SPECTACLE="$HOME/.local/bin/spectacle"
+# 优先使用系统包的 spectacle（已安装则无需用户级副本）
+if [ ! -x "$SPECTACLE" ] && command -v spectacle >/dev/null 2>&1; then
+    SPECTACLE="$(command -v spectacle)"
+fi
 if [ ! -x "$SPECTACLE" ]; then
     echo "Spectacle not installed; run apply-screenshot.sh first" >&2
     exit 1

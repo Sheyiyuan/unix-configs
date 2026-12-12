@@ -110,7 +110,8 @@ sudo chsh -s /usr/bin/zsh "$USER"
 >
 > **截图 + 标注**：`Ctrl+Shift+A` 打开 Spectacle 编辑器，提供画笔、矩形、椭圆、
 > 箭头、文字、模糊等工具；保存后会通过 `wl-copy` 自动放入剪贴板，保存路径为
-> `~/Pictures/Screenshots/`。Spectacle 是本地安装的用户级版本，不影响系统。
+> `~/Pictures/Screenshots/`。优先使用系统包 `spectacle`；只有在系统没有安装时，
+> `apply-screenshot.sh` 才会回退到用户级安装。
 
 > **Caps 说明**：Caps Lock 已通过 XKB 自定义映射改为发送 `F13`，不再触发大小写锁定，
 > 也不会误触发 Overview，可以安全地保留“单击 Super 打开 Overview”。该 XKB 映射需要
