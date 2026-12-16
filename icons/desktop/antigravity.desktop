@@ -3,8 +3,8 @@ Type=Application
 Name=Antigravity
 GenericName=AI Code Editor
 Comment=Antigravity AI-powered code editor
-Exec=__HOME__/.local/share/antigravity/antigravity --ozone-platform-hint=auto --enable-wayland-ime --wayland-text-input-version=3 %F
-TryExec=__HOME__/.local/share/antigravity/antigravity
+Exec=__ANTIGRAVITY_BIN__ --ozone-platform-hint=auto --enable-wayland-ime --wayland-text-input-version=3 %F
+TryExec=__ANTIGRAVITY_BIN__
 Icon=antigravity
 Terminal=false
 Categories=Development;IDE;TextEditor;

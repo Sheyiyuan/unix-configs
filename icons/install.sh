@@ -13,11 +13,26 @@ python3 "$DIR/render_icons.py" "$DIR/src" "$HICOLOR_DIR" dsh chatgpt cursor anti
 # 2. 移除旧版 scalable dsh.svg 与不需要的 codex.desktop
 rm -f "$HICOLOR_DIR/scalable/apps/dsh.svg" "$APPS_DIR/codex.desktop"
 
-# 3. 安装/同步各应用的 .desktop 文件（替换 __HOME__ 占位符）
+# 3. 安装/同步各应用的 .desktop 文件（替换 __HOME__ / __ANTIGRAVITY_BIN__ 占位符）
+ANTIGRAVITY_BIN="$(command -v antigravity 2>/dev/null || true)"
+if [[ -z "$ANTIGRAVITY_BIN" ]]; then
+  for cand in \
+    "$HOME/.local/opt/antigravity/antigravity" \
+    "$HOME/.local/share/antigravity/antigravity" \
+    /opt/antigravity/antigravity \
+    /usr/bin/antigravity; do
+    if [[ -x "$cand" ]]; then ANTIGRAVITY_BIN="$cand"; break; fi
+  done
+fi
+: "${ANTIGRAVITY_BIN:=$HOME/.local/share/antigravity/antigravity}"
+
 shopt -s nullglob
 for f in "$DIR"/desktop/*.desktop; do
   base="$(basename "$f")"
-  sed "s|__HOME__|$HOME|g" "$f" > "$APPS_DIR/$base"
+  sed \
+    -e "s|__HOME__|$HOME|g" \
+    -e "s|__ANTIGRAVITY_BIN__|$ANTIGRAVITY_BIN|g" \
+    "$f" > "$APPS_DIR/$base"
   chmod 644 "$APPS_DIR/$base"
 done
 shopt -u nullglob
