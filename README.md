@@ -8,6 +8,7 @@
 - `icons/`：自定义 AI 娘仿 GrokBot 风格应用图标（dsh / chatgpt / cursor / antigravity / claude-code）、桌面入口与杂项图标隐藏清单
 - `fastfetch/`：Fastfetch 系统信息工具配置
 - `fcitx5/`：Fcitx5 ClassicUI 自制皮肤（Adwaita GNOME Dark）与配置
+- `fonts/`：WPS / Windows 常用字体一键补全脚本、NotoColorEmoji 补丁与防默认字体被抢的 Fontconfig 配置
 - `git/`：Git 全局配置
 - `gnome-shortcuts-backup/`：GNOME 快捷键配置备份
 - `kde-gnome/`：在 KDE Plasma 上模拟 GNOME 行为（终端、顶栏、Adwaita 主题、快捷键）
@@ -33,7 +34,7 @@
 | **Base（必选）** | `mirrors/` → `packages/` → `system/{memory,snapper,sddm}` | 国内镜像、软件包清单、内存稳定性 / Snapper / NumLock |
 | **CLI（通用）** | `zsh/`、`git/`、`kitty/`、`starship/`、`nvim/`、`vim/`、`fastfetch/` | Shell、终端、编辑器与 Git 高级别名 |
 | **Desktop（按需多选一）** | `kde/` + `kde-gnome/` **或** `niri/` + `waybar/` + `waypaper/` + `matugen/` **或** `gnome-*` | 不同桌面环境 / 窗口管理器配置相互独立 |
-| **Apps（按需）** | `dsh/`、`icons/`、`fcitx5/` | DeepSeek Harness 插件/桌面集成、AI 娘自定义应用图标、Fcitx5 自制皮肤 |
+| **Apps（按需）** | `dsh/`、`icons/`、`fcitx5/`、`fonts/` | DeepSeek Harness 插件/桌面集成、AI 娘自定义应用图标、Fcitx5 自制皮肤、WPS/Windows 字体补全与 Fontconfig 配置 |
 
 ### Git 配置
 
@@ -116,6 +117,14 @@ bash ~/unix-configs/fcitx5/install.sh
 ```
 
 安装自制 `adwaita-gnome-dark` ClassicUI 皮肤并热重载生效。详见 [`fcitx5/README.md`](fcitx5/README.md)。
+
+### WPS / Windows 字体与 Fontconfig（`fonts`）
+
+```bash
+bash ~/unix-configs/fonts/install.sh
+```
+
+按需从镜像下载并去重安装 Windows / Office / WPS 符号字体至 `~/.local/share/fonts/winfonts`，生成 `NotoColorEmoji-NoAsciiDigits.ttf`（修复 Chromium 数字变全角），并同步 `~/.config/fontconfig/fonts.conf` 保住系统默认字体（`MiSans VF` / `Noto Sans Mono`）。可选 `--only-config` 仅同步配置、`--with-fz` 额外补装方正公文字体。详见 [`fonts/README.md`](fonts/README.md)。
 
 ### Kitty 配置
 
