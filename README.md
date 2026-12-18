@@ -95,8 +95,8 @@ bash ~/unix-configs/system/snapper/apply.sh
 
 ```bash
 sudo mkdir -p /etc/sddm.conf.d
-printf '[General]\nNumlock=on\n' | sudo tee /etc/sddm.conf.d/10-numlock.conf
-kwriteconfig6 --file kcminputrc --group Keyboard --key NumLock 1
+printf '[General]\nNumlock=on\n' | sudo tee /etc/sddm.conf.d/99-numlock.conf
+kwriteconfig6 --file kcminputrc --group Keyboard --key NumLock 0
 ```
 
 让登录界面和桌面默认开启 NumLock。详见 [`system/sddm/README.md`](system/sddm/README.md)。
