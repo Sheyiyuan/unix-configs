@@ -8,6 +8,7 @@
 - `icons/`：自定义 AI 娘仿 GrokBot 风格应用图标（dsh / chatgpt / cursor / antigravity / claude-code）、桌面入口与杂项图标隐藏清单
 - `fastfetch/`：Fastfetch 系统信息工具配置
 - `fcitx5/`：Fcitx5 ClassicUI 自制皮肤（Adwaita GNOME Dark）与配置
+- `fish/`：Fish 配置与函数
 - `fonts/`：WPS / Windows 常用字体一键补全脚本、NotoColorEmoji 补丁与防默认字体被抢的 Fontconfig 配置
 - `git/`：Git 全局配置
 - `gnome-shortcuts-backup/`：GNOME 快捷键配置备份
@@ -32,7 +33,7 @@
 | 层级 | 模块 | 说明 |
 | --- | --- | --- |
 | **Base（必选）** | `mirrors/` → `packages/` → `system/{memory,snapper,sddm}` | 国内镜像、软件包清单、内存稳定性 / Snapper / NumLock |
-| **CLI（通用）** | `zsh/`、`git/`、`kitty/`、`starship/`、`nvim/`、`vim/`、`fastfetch/` | Shell、终端、编辑器与 Git 高级别名 |
+| **CLI（通用）** | `fish/`、`zsh/`、`git/`、`kitty/`、`starship/`、`nvim/`、`vim/`、`fastfetch/` | Shell、终端、编辑器与 Git 高级别名 |
 | **Desktop（按需多选一）** | `kde/` + `kde-gnome/` **或** `niri/` + `waybar/` + `waypaper/` + `matugen/` **或** `gnome-*` | 不同桌面环境 / 窗口管理器配置相互独立 |
 | **Apps（按需）** | `dsh/`、`icons/`、`fcitx5/`、`fonts/` | DeepSeek Harness 插件/桌面集成、AI 娘自定义应用图标、Fcitx5 自制皮肤、WPS/Windows 字体补全与 Fontconfig 配置 |
 
@@ -46,6 +47,18 @@
 ```
 
 如无需区分私有配置，也可直接复制：`cp -f ~/unix-configs/git/.gitconfig ~/.gitconfig`。
+
+### Fish 配置
+
+```sh
+sudo pacman -S fish
+mkdir -p ~/.config/fish/functions
+cp -f ~/unix-configs/fish/config.fish ~/.config/fish/config.fish
+cp -f ~/unix-configs/fish/functions/c.fish ~/.config/fish/functions/c.fish
+fish -c 'fish_update_completions'
+```
+
+建议保持系统登录 shell 为 bash/zsh，通过 `kitty/kitty.conf` 的 `shell /usr/bin/fish` 启用；本机私有环境变量放 `~/.config/fish/local.fish`。详见 [`fish/README.md`](fish/README.md)。
 
 ### Zsh 配置
 
