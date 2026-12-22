@@ -83,10 +83,6 @@ alias ...='cd ../..'
 alias f='fastfetch'
 
 # 仅在对应命令存在时才覆盖，避免别名失效
-command -v pnpm >/dev/null 2>&1 && {
-  alias npm='pnpm'
-  alias npx='pnpm exec'
-}
 command -v cursor >/dev/null 2>&1 && alias code='cursor --classic'
 
 # c —— 终端颜色色卡（需要 pastel；没有则给一个简单的 ANSI 预览）

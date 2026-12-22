@@ -85,10 +85,6 @@ if status is-interactive
     abbr -a -- ... 'cd ../..'
 
     # 仅在对应命令存在时才覆盖，避免别名失效
-    if type -q pnpm
-        alias npm='pnpm'
-        alias npx='pnpm exec'
-    end
     if type -q cursor
         alias code='cursor --classic'
     end
