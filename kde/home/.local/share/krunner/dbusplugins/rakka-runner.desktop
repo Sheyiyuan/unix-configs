@@ -1,0 +1,17 @@
+[Desktop Entry]
+Name=Rakka
+Name[zh_CN]=Rakka 快速搜索
+Comment=Fast application and file search powered by Rakka & Koakuma
+Comment[zh_CN]=由 Rakka 与 Koakuma 驱动的极速应用与文件搜索
+X-KDE-ServiceTypes=Plasma/Runner
+Type=Service
+Icon=system-search
+X-KDE-PluginInfo-Name=rakka
+X-KDE-PluginInfo-Version=0.1.0
+X-KDE-PluginInfo-License=GPL-3.0-or-later
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=DBus
+X-Plasma-DBusRunner-Service=org.sheyiyuan.Rakka
+X-Plasma-DBusRunner-Path=/krunner
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=1

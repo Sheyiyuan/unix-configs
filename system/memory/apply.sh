@@ -113,13 +113,13 @@ run_root cp -a /etc/fstab "/etc/fstab.bak.$(date +%Y%m%d-%H%M%S)"
 run_root install -Dm644 "$fstab_tmp" /etc/fstab
 run_root systemctl daemon-reload
 
-# ---------- 4. zram ----------
-log "配置 zram（ram/2，zstd，prio=100）"
+# ---------- 4. 停用 zram，切换至 zswap (lz4) + THP=madvise ----------
+log "停用 zram0 并启用内核 zswap（lz4，25% 内存池）+ THP=madvise"
 run_root install -Dm644 "$FILES/zram-generator.conf" /etc/systemd/zram-generator.conf
+run_root install -Dm644 "$FILES/99-memory-tuning.conf" /etc/tmpfiles.d/99-memory-tuning.conf
+run_root systemd-tmpfiles --create /etc/tmpfiles.d/99-memory-tuning.conf
 run_root systemctl daemon-reload
 run_root systemctl stop dev-zram0.swap 2>/dev/null || true
-run_root systemctl restart systemd-zram-setup@zram0.service
-run_root systemctl start dev-zram0.swap
 
 # ---------- 5. earlyoom ----------
 log "安装并启用 earlyoom"

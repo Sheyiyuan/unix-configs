@@ -6,11 +6,19 @@ Id_4=cf7781d4-87db-46bb-b112-397398684691
 Number=4
 Rows=1
 
+[Effect-overview]
+BorderActivate=9
+FilterWindows=false
+
 [Effect-trackmouse]
 Meta=false
 
+[Effect-windowview]
+BorderActivate=9
+BorderActivateAll=9
+
 [ElectricBorders]
-TopLeft=Overview
+TopLeft=None
 
 [Tiling][10242fef-6561-4cdb-b23d-ac1bad1fc3cd][eaa5b658-faf1-4144-9da1-45f5b0be23f4]
 padding=4
@@ -48,7 +56,7 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 InputMethod[$e]=/usr/share/applications/fcitx5-wayland-launcher.desktop
 
 [Windows]
-FocusPolicy=ClickToFocus
+FocusPolicy=FocusFollowsMouse
 FocusStealingPreventionLevel=0
 TitlebarDoubleClickCommand=Maximize
 

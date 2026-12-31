@@ -18,10 +18,10 @@
 | 层 | 内容 | 本仓库配置 |
 | --- | --- | --- |
 | 1 | `/tmp` 落到独立 Btrfs 子卷 `@tmp`，不再占 RAM，也不污染 Snapper 快照 | `files/tmp.conf` + fstab |
-| 2 | 两级 Swap：`zram`（`ram/2`，prio 100）+ NVMe swapfile（prio 10） | `files/zram-generator.conf` + fstab |
+| 2 | LRU 分级 Swap：内核 `zswap`（`lz4`，25% 内存池）+ NVMe swapfile（prio 10），停用 `zram` 避免冷热页反转 | `files/99-memory-tuning.conf` + `files/zram-generator.conf` + fstab |
 | 3 | `earlyoom` 精准优先清理编译器 / 测试 / Node / 模拟器 | `files/earlyoom` |
 | 4 | `session.slice` 及祖先链 `MemoryLow=1G`，保护 Wayland 桌面 | `files/*memory-protect.conf` |
-| 5 | VM 参数调优 + `SysRq` 逃生门 | `files/99-memory-stability.conf` |
+| 5 | 温和 VM 参数调优（`swappiness=30`、`watermark_scale_factor=25`、`THP=madvise`）+ `SysRq` 逃生门 | `files/99-memory-stability.conf` + `files/99-memory-tuning.conf` |
 
 ## 一键应用
 
@@ -38,7 +38,7 @@ SWAP_SIZE=16g bash ~/unix-configs/system/memory/apply.sh
 - 在 Btrfs 顶层创建 `@tmp`、`@swap` 子卷；
 - 挂载 `@swap` 并用 `btrfs filesystem mkswapfile` 创建 swapfile；
 - 写入 `/etc/fstab` 标记块（可重复执行，不会重复追加）；
-- 扩容 `zram0` 为 `ram/2` 并设置 priority 100；
+- 停用 `zram0`，通过 `/etc/tmpfiles.d/99-memory-tuning.conf` 启用内核 `zswap`（`lz4` + 25% RAM 压缩池）与 `THP=madvise`；
 - 安装并启用 `earlyoom`；
 - 写入 sysctl、tmpfiles、cgroup drop-in；
 - 输出验收信息。
@@ -141,7 +141,7 @@ sudo systemctl disable --now earlyoom.service
 sudo sed -i '/# >>> unix-configs memory stability >>>/,/# <<< unix-configs memory stability <<</d' /etc/fstab
 
 # 删除新增配置
-sudo rm -f /etc/tmpfiles.d/tmp.conf /etc/sysctl.d/99-memory-stability.conf
+sudo rm -f /etc/tmpfiles.d/tmp.conf /etc/tmpfiles.d/99-memory-tuning.conf /etc/sysctl.d/99-memory-stability.conf
 sudo rm -rf /etc/systemd/system/user-.slice.d/50-memory-protect.conf \
             /etc/systemd/system/user@.service.d/50-memory-protect.conf \
             /etc/systemd/user/session.slice.d/50-memory-protect.conf

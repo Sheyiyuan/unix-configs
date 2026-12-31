@@ -21,6 +21,7 @@ FILES=(
     .config/kaccessrc
     .config/kactivitymanagerdrc
     .config/krunnerrc
+    .config/baloofilerc
     .config/dolphinrc
     .config/ksplashrc
     .config/ksmserverrc
@@ -57,7 +58,8 @@ FILES=(
     .config/xkb/rules/evdev.lst
     .config/xkb/symbols/capsf13
 
-    # User-local theme / shortcut resources
+    # User-local KRunner plugins & theme / shortcut resources
+    .local/share/krunner/dbusplugins/rakka-runner.desktop
     .local/share/applications/gnome-terminal-shortcut.desktop
     .local/share/applications/gnome-browser-shortcut.desktop
     .local/share/applications/spectacle-screenshot.desktop

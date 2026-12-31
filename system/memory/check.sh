@@ -19,13 +19,23 @@ else
     warn "/tmp 仍是 $FSTYPE（改造后需重启才会切换到 @tmp）"
 fi
 
-echo "== Swap =="
+echo "== Swap & zswap & THP =="
 swapon --show | sed 's/^/  /'
-zramctl 2>/dev/null | sed 's/^/  /'
-ZRAM_SIZE="$(zramctl --noheadings --output DISKSIZE /dev/zram0 2>/dev/null || true)"
-[ -n "$ZRAM_SIZE" ] && pass "zram0 已启用 ($ZRAM_SIZE)" || warn "未检测到 zram0"
 swapon --show=NAME --noheadings | grep -q '/swap/swapfile' \
     && pass "swapfile 已启用" || warn "未检测到 /swap/swapfile"
+if swapon --show=NAME --noheadings | grep -q '/dev/zram0'; then
+    warn "检测到 zram0 仍在运行（使用 zswap 时建议停用 zram0 避免冷热页反转）"
+else
+    pass "zram0 未启用（避免与 zswap 叠加）"
+fi
+ZSWAP_EN="$(cat /sys/module/zswap/parameters/enabled 2>/dev/null || echo N)"
+ZSWAP_COMP="$(cat /sys/module/zswap/parameters/compressor 2>/dev/null || echo unknown)"
+ZSWAP_POOL="$(cat /sys/module/zswap/parameters/max_pool_percent 2>/dev/null || echo 0)"
+THP_MODE="$(cat /sys/kernel/mm/transparent_hugepage/enabled 2>/dev/null || echo unknown)"
+echo "  zswap: enabled=$ZSWAP_EN compressor=$ZSWAP_COMP max_pool_percent=$ZSWAP_POOL"
+echo "  THP: $THP_MODE"
+[ "$ZSWAP_EN" = "Y" ] && pass "zswap 已启用 ($ZSWAP_COMP, ${ZSWAP_POOL}%)" || warn "zswap 未启用"
+echo "$THP_MODE" | grep -q '\[madvise\]' && pass "THP 已设为 madvise" || warn "THP 非 madvise ($THP_MODE)"
 
 echo "== earlyoom =="
 if systemctl is-active --quiet earlyoom.service; then

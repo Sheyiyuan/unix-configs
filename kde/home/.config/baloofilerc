@@ -1,0 +1,8 @@
+[Basic Settings]
+Indexing-Enabled=false
+
+[General]
+dbVersion=2
+exclude folders[$e]=$HOME/Documents/Codex/,$HOME/Downloads/
+index hidden folders=false
+only basic indexing=true
